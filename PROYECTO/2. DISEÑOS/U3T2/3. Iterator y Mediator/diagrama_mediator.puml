@@ -1,0 +1,70 @@
+@startuml
+title U2TI1 - Patron Mediator (comunicacion entre colegas)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+package "Mediator (logica/mediator)" {
+  interface Mediador {
+    + registrar(colega: Colega): void
+    + notificar(origen: Colega, tipo: String, estudiante: Estudiante, mensaje: String): void
+  }
+  class MediadorEstudiante {
+    - colegas: List<Colega>
+    - ultimoTipo: String
+    - ultimoMensaje: String
+  }
+  abstract class Colega {
+    # mediador: Mediador
+    - recibidos: int
+    + getNombre(): String
+    + recibir(tipo, estudiante, mensaje): void
+    # enviar(tipo, estudiante, mensaje): void
+  }
+  class ColegaAuditoria {
+    - bitacora: List<String>
+  }
+  class ColegaNotificacion {
+    - ultimaNotificacion: String
+  }
+  class ColegaVista {
+    - alCambiar: Runnable
+  }
+}
+
+package "Logica" {
+  class ControlEstudiante
+}
+
+package "Modelo" {
+  class Estudiante
+}
+
+package "Presentacion" {
+  class CRUDEstudiantesGUI
+}
+
+' Rol: mediador concreto
+MediadorEstudiante ..|> Mediador
+' Rol: colegas
+ControlEstudiante --|> Colega
+ColegaAuditoria --|> Colega
+ColegaNotificacion --|> Colega
+ColegaVista --|> Colega
+' El mediador conoce y avisa a los colegas
+MediadorEstudiante o--> Colega : notifica
+' Cada colega solo conoce al mediador
+Colega --> Mediador : usa
+Colega ..> Estudiante : recibe datos
+
+CRUDEstudiantesGUI --> MediadorEstudiante : crea
+CRUDEstudiantesGUI --> ControlEstudiante : CRUD
+CRUDEstudiantesGUI --> ColegaVista : refresca tabla
+
+note right of ControlEstudiante
+  Al cambiar el CRUD, el control
+  llama a enviar(...); el mediador
+  reparte a Auditoria, Notificacion
+  y Vista sin que se conozcan entre si.
+end note
+@enduml

@@ -1,0 +1,137 @@
+@startuml
+title U2TI1 - CRUD de Estudiantes en capas con los patrones Iterator y Mediator
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+left to right direction
+
+package "presentacion" {
+  class CRUDEstudiantesGUI {
+    + main(args): void
+  }
+  class MenuConsolaEstudiantes {
+    + main(args): void
+  }
+  class PruebaCrudEstudiantes {
+    + main(args): void
+  }
+  class PruebaPatrones {
+    + main(args): void
+  }
+}
+
+package "logica" {
+  class ControlEstudiante {
+    - repo: RepositorioEstudiante
+    + agregarEstudiante(id, apellidos, nombres, email, p1, p2, p3): String
+    + actualizarEstudiante(id, apellidos, nombres, email, p1, p2, p3): String
+    + eliminarEstudiante(id): String
+    + listarTodos(): List<Estudiante>
+    + buscarPorId(id): Estudiante
+    + validarEmail(email): boolean
+    + validarNota(nota): boolean
+    + validarTodo(...): String
+  }
+
+  package "iterator" <<Frame>> {
+    interface AgregadoEstudiante {
+      + crearIterador(): IteradorEstudiante
+      + crearIteradorAprobados(): IteradorEstudiante
+      + crearIteradorReprobados(): IteradorEstudiante
+    }
+    interface IteradorEstudiante {
+      + haySiguiente(): boolean
+      + siguiente(): Estudiante
+      + reiniciar(): void
+    }
+    class IteradorConcreto
+    class IteradorAprobados
+    class IteradorReprobados
+  }
+
+  package "mediator" <<Frame>> {
+    interface Mediador {
+      + registrar(colega): void
+      + notificar(origen, tipo, estudiante, mensaje): void
+    }
+    class MediadorEstudiante {
+      - colegas: List<Colega>
+    }
+    abstract class Colega {
+      # mediador: Mediador
+      + recibir(tipo, estudiante, mensaje): void
+      # enviar(tipo, estudiante, mensaje): void
+    }
+    class ColegaAuditoria {
+      - bitacora: List<String>
+    }
+    class ColegaNotificacion
+    class ColegaVista {
+      - alCambiar: Runnable
+    }
+  }
+}
+
+package "datos" {
+  class RepositorioEstudiante {
+    - estudiantes: List<Estudiante>
+    + guardar(e): void
+    + buscarPorId(id): Estudiante
+    + actualizar(e): void
+    + eliminar(id): void
+    + listarTodos(): List<Estudiante>
+  }
+}
+
+package "modelo" {
+  class Estudiante {
+    - id: String
+    - apellidos: String
+    - nombres: String
+    - email: String
+    - notaP1: double
+    - notaP2: double
+    - notaP3: double
+    - promedio: double {calculado}
+    - resultado: String {calculado}
+    + getPromedioFormateado(): String
+    + isAprobado(): boolean
+  }
+}
+
+package "pdf" {
+  class GeneradorReportePDF {
+    + generar(destino, estudiantes): void
+  }
+}
+
+' Capas
+CRUDEstudiantesGUI --> ControlEstudiante : CRUD
+CRUDEstudiantesGUI --> MediadorEstudiante : crea
+CRUDEstudiantesGUI --> GeneradorReportePDF : exporta
+MenuConsolaEstudiantes --> ControlEstudiante : CRUD
+MenuConsolaEstudiantes --> GeneradorReportePDF : exporta
+PruebaCrudEstudiantes --> ControlEstudiante : prueba
+PruebaPatrones --> ControlEstudiante : prueba
+ControlEstudiante --> RepositorioEstudiante : coordina
+RepositorioEstudiante o--> Estudiante : almacena
+
+' Iterator
+ControlEstudiante ..|> AgregadoEstudiante
+IteradorConcreto ..|> IteradorEstudiante
+IteradorAprobados ..|> IteradorEstudiante
+IteradorReprobados ..|> IteradorEstudiante
+AgregadoEstudiante ..> IteradorEstudiante : crea
+ControlEstudiante ..> IteradorConcreto : new
+ControlEstudiante ..> IteradorAprobados : new
+ControlEstudiante ..> IteradorReprobados : new
+
+' Mediator
+ControlEstudiante --|> Colega
+MediadorEstudiante ..|> Mediador
+ColegaAuditoria --|> Colega
+ColegaNotificacion --|> Colega
+ColegaVista --|> Colega
+MediadorEstudiante o--> Colega : notifica
+Colega --> Mediador : usa
+@enduml

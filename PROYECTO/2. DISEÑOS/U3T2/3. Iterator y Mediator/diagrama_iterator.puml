@@ -1,0 +1,87 @@
+@startuml
+title U2TI1 - Patron Iterator (recorrido de la coleccion de estudiantes)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+package "Cliente (presentacion)" {
+  class CRUDEstudiantesGUI {
+    - iteradorActual: IteradorEstudiante
+  }
+  class MenuConsolaEstudiantes
+  class PruebaPatrones
+}
+
+package "Iterator (logica/iterator)" {
+  interface AgregadoEstudiante {
+    + crearIterador(): IteradorEstudiante
+    + crearIteradorAprobados(): IteradorEstudiante
+    + crearIteradorReprobados(): IteradorEstudiante
+  }
+  interface IteradorEstudiante {
+    + haySiguiente(): boolean
+    + siguiente(): Estudiante
+    + reiniciar(): void
+  }
+  class IteradorConcreto {
+    - estudiantes: List<Estudiante>
+    - cursor: int
+  }
+  class IteradorAprobados {
+    - estudiantes: List<Estudiante>
+    - cursor: int
+  }
+  class IteradorReprobados {
+    - estudiantes: List<Estudiante>
+    - cursor: int
+  }
+}
+
+package "Logica" {
+  class ControlEstudiante
+}
+
+package "Modelo" {
+  class Estudiante
+}
+
+package "Datos" {
+  class RepositorioEstudiante {
+    - estudiantes: List<Estudiante>
+    + listarTodos(): List<Estudiante>
+  }
+}
+
+' Rol: Agregado concreto
+ControlEstudiante ..|> AgregadoEstudiante
+' Rol: Iteradores concretos
+IteradorConcreto ..|> IteradorEstudiante
+IteradorAprobados ..|> IteradorEstudiante
+IteradorReprobados ..|> IteradorEstudiante
+' Agregado crea iteradores
+AgregadoEstudiante ..> IteradorEstudiante : crea
+ControlEstudiante ..> IteradorConcreto : new
+ControlEstudiante ..> IteradorAprobados : new
+ControlEstudiante ..> IteradorReprobados : new
+ControlEstudiante --> RepositorioEstudiante : obtiene copia
+RepositorioEstudiante o--> Estudiante : almacena
+IteradorEstudiante ..> Estudiante : devuelve
+
+' Cliente usa solo el contrato del iterador
+CRUDEstudiantesGUI --> IteradorEstudiante : recorre
+MenuConsolaEstudiantes --> IteradorEstudiante : recorre
+PruebaPatrones --> IteradorEstudiante : recorre
+CRUDEstudiantesGUI --> ControlEstudiante : crearIterador()
+MenuConsolaEstudiantes --> ControlEstudiante : crearIterador()
+
+note bottom of IteradorAprobados
+  Mismo contrato que IteradorConcreto,
+  pero salta los no aprobados:
+  otro algoritmo de recorrido.
+end note
+
+note bottom of IteradorReprobados
+  Mismo contrato, pero salta los
+  aprobados: tercer algoritmo.
+end note
+@enduml
