@@ -160,3 +160,7 @@ No prueba la impresora física.
 Los informes Word/PDF, diagramas y captura originales están conservados en
 `documentacion/historico/`. Describen la versión anterior y no son documentación
 vigente de esta implementación.
+
+## Informe de la implementación
+
+La documentación con el formato institucional de U3T2 está en `output/documentacion/Informe_U3T2_Command_State_G5.pdf`. Incluye requisitos, arquitectura, código, capturas, pruebas y trazabilidad. Los tres diagramas actuales se entregan en esa carpeta como `.puml`, `.png` y `.svg`. El paquete completo está en `output/Documentacion_U3T2_Command_State_G5.zip`.
