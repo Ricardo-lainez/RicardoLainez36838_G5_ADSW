@@ -10,5 +10,6 @@
 | 2.6 Patrones de diseño en casos de uso | Patrones Observer (CU 0-4) y Strategy (CU 0-5) aplicados a los casos de uso de nivel 0, con ventajas, desventajas y el motivo de no usar Command |
 | U2T1 | CRUD de estudiantes con arquitectura MVC, ID ESPE no modificable e interfaz grafica (Java Swing) |
 | U2T2 | CRUD de estudiantes en capas con los patrones de comportamiento Observer, Strategy y Command, interfaz grafica y pruebas por consola |
+| U3T2 | Patrones de comportamiento por pares. Carpeta 1: CRUD de estudiantes con notas, promedio, resultado y reportes de aprobados y no aprobados (Observer y Strategy). Carpetas 2 (Command y State) y 3 (Iterator y Mediator) pendientes |
 
 El maquetado de cada requisito también está en Confluence: https://36838-g5.atlassian.net/wiki/spaces/3/pages/327682

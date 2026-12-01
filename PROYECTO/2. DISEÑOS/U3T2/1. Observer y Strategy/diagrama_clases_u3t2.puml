@@ -1,0 +1,154 @@
+@startuml
+title U3T2 - CRUD de estudiantes con calificaciones, patrones Observer y Strategy
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #2B3A6B
+}
+left to right direction
+
+package "presentacion" {
+  class CRUDEstudiantesGUI {
+    - control: ControlEstudiante
+    - reporteActual: Reporte
+    - alRecibirEvento(evento): void
+    - buscar(): void
+    - generarReporte(indice): void
+    - exportarReporte(): void
+    + main(args: String[]): void
+  }
+  class DatosIniciales {
+    + {static} cargar(control): void
+  }
+  class PruebaPatronesObserverStrategy {
+    + main(args: String[]): void
+  }
+}
+
+package "logica" {
+  class ControlEstudiante {
+    - repo: RepositorioEstudiante
+    - observadores: List<ObservadorEstudiante>
+    - estrategiaBusqueda: EstrategiaBusquedaEstudiante
+    - estrategiaReporte: EstrategiaReporte
+    + registrar(id, apellidos, nombres, email, p1, p2, p3): Resultado
+    + actualizar(id, apellidos, nombres, email, p1, p2, p3): Resultado
+    + eliminar(id): Resultado
+    + listarTodos(): List<Estudiante>
+    + validarDatos(...): String
+    + validarEmail(email): boolean
+    + validarNota(nota): boolean
+    + validarId(id): boolean
+    + cambiarEstrategiaBusqueda(e): void
+    + buscarEstudiantes(criterio): List<Estudiante>
+    + cambiarEstrategiaReporte(e): void
+    + generarReporte(): Reporte
+  }
+}
+
+package "logica.observer" {
+  interface SujetoEventosEstudiante {
+    + agregarObservador(o): void
+    + quitarObservador(o): void
+    + notificarObservadores(evento): void
+  }
+  interface ObservadorEstudiante {
+    + actualizar(evento): void
+  }
+  class EventoEstudiante {
+    - tipo: TipoEventoEstudiante
+    - estudiante: Estudiante
+    - mensaje: String
+  }
+  enum TipoEventoEstudiante {
+    REGISTRADO
+    ACTUALIZADO
+    ELIMINADO
+  }
+  class ObservadorAuditoriaEstudiante {
+    - bitacora: List<String>
+  }
+  class ObservadorNotificacionEstudiante
+  class ObservadorEstadisticasEstudiante {
+    - promedios: Map<String, Double>
+    + getAprobados(): int
+    + getNoAprobados(): int
+    + getPromedioGeneral(): double
+  }
+}
+
+package "logica.strategy" {
+  interface EstrategiaBusquedaEstudiante {
+    + buscar(lista, criterio): List<Estudiante>
+  }
+  class BusquedaPorIdStrategy
+  class BusquedaPorApellidoStrategy
+  interface EstrategiaReporte {
+    + seleccionar(lista): List<Estudiante>
+    + getTitulo(): String
+  }
+  class ReporteAprobadosStrategy
+  class ReporteNoAprobadosStrategy
+  class Reporte {
+    - titulo: String
+    - estudiantes: List<Estudiante>
+    + getPromedioGrupo(): double
+    + getPorcentaje(): double
+    + aTexto(): String
+  }
+}
+
+package "datos" {
+  class RepositorioEstudiante {
+    - estudiantes: List<Estudiante>
+    + guardar(e): void
+    + buscarPorId(id): Estudiante
+    + actualizar(e): void
+    + eliminar(id): void
+    + listarTodos(): List<Estudiante>
+  }
+}
+
+package "modelo" {
+  class Estudiante {
+    - id: String {final}
+    - apellidos: String
+    - nombres: String
+    - email: String
+    - notaP1: double
+    - notaP2: double
+    - notaP3: double
+    + getPromedio(): double
+    + getResultado(): String
+    + {static} calcularPromedio(p1, p2, p3): double
+  }
+  class Resultado {
+    - exito: boolean
+    - mensaje: String
+  }
+}
+
+CRUDEstudiantesGUI --> ControlEstudiante
+DatosIniciales ..> ControlEstudiante
+PruebaPatronesObserverStrategy ..> ControlEstudiante
+CRUDEstudiantesGUI ..> ObservadorEstudiante : se suscribe con alRecibirEvento
+ControlEstudiante ..|> SujetoEventosEstudiante
+ControlEstudiante o-- "0..*" ObservadorEstudiante
+ControlEstudiante ..> EventoEstudiante : crea
+EventoEstudiante --> TipoEventoEstudiante
+ObservadorAuditoriaEstudiante ..|> ObservadorEstudiante
+ObservadorNotificacionEstudiante ..|> ObservadorEstudiante
+ObservadorEstadisticasEstudiante ..|> ObservadorEstudiante
+ControlEstudiante o-- EstrategiaBusquedaEstudiante
+ControlEstudiante o-- EstrategiaReporte
+BusquedaPorIdStrategy ..|> EstrategiaBusquedaEstudiante
+BusquedaPorApellidoStrategy ..|> EstrategiaBusquedaEstudiante
+ReporteAprobadosStrategy ..|> EstrategiaReporte
+ReporteNoAprobadosStrategy ..|> EstrategiaReporte
+ControlEstudiante ..> Reporte : crea
+ControlEstudiante --> RepositorioEstudiante
+ControlEstudiante ..> Resultado : devuelve
+RepositorioEstudiante o-- "0..*" Estudiante
+@enduml

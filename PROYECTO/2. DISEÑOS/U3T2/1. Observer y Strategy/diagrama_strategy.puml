@@ -1,0 +1,49 @@
+@startuml
+title Patron Strategy en U3T2 (logica/strategy)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #E08A00
+}
+class ControlEstudiante <<contexto>> {
+  - estrategiaBusqueda: EstrategiaBusquedaEstudiante
+  - estrategiaReporte: EstrategiaReporte
+  + cambiarEstrategiaBusqueda(e): void
+  + buscarEstudiantes(criterio): List<Estudiante>
+  + cambiarEstrategiaReporte(e): void
+  + generarReporte(): Reporte
+}
+interface EstrategiaBusquedaEstudiante {
+  + buscar(lista, criterio): List<Estudiante>
+  + getNombre(): String
+}
+class BusquedaPorIdStrategy
+class BusquedaPorApellidoStrategy
+interface EstrategiaReporte {
+  + seleccionar(lista): List<Estudiante>
+  + getTitulo(): String
+  + getNombre(): String
+}
+class ReporteAprobadosStrategy
+class ReporteNoAprobadosStrategy
+class Reporte {
+  - titulo: String
+  - estudiantes: List<Estudiante>
+  - totalRegistrados: int
+  + getPromedioGrupo(): double
+  + getPromedioMasAlto(): double
+  + getPromedioMasBajo(): double
+  + getPorcentaje(): double
+  + aTexto(): String
+}
+ControlEstudiante o-- EstrategiaBusquedaEstudiante : usa
+ControlEstudiante o-- EstrategiaReporte : usa
+BusquedaPorIdStrategy ..|> EstrategiaBusquedaEstudiante
+BusquedaPorApellidoStrategy ..|> EstrategiaBusquedaEstudiante
+ReporteAprobadosStrategy ..|> EstrategiaReporte
+ReporteNoAprobadosStrategy ..|> EstrategiaReporte
+ControlEstudiante ..> Reporte : crea
+note bottom of ReporteAprobadosStrategy : promedio >= 14\ndel mayor al menor
+note bottom of ReporteNoAprobadosStrategy : promedio < 14\ndel menor al mayor
+@enduml
