@@ -1,0 +1,76 @@
+@startuml
+/'
+METADATOS DE TRAZABILIDAD
+Requisito: REQ003 (RF-03 de la ERS) - Tomar pedido telefónico
+Caso de uso: CU 0-2 (Guía 1 y Guía 2)
+Historia de usuario: REQ003 en MTZHU_G5_V1.1.xlsx
+Jira: SCRUM-50 (Sprint 6), subtareas SCRUM-51 a SCRUM-54
+
+Prompt: Actúa como un Analista de Software y Diseñador UML. Con base en el siguiente requisito atómico, genera el código PlantUML correspondiente a un Diagrama de Clases que modele la ontología básica de esta funcionalidad (frontera, controlador, entidades y persistencia desacoplada). Usa los nombres de las clases de análisis de la Guía 2 del proyecto Bocatto: PantallaPedidoTelefonico, ControlPedidoTelefonico, Pedido, Producto, RepositorioPedido, PantallaCocina.
+
+Requisito Atómico: "El sistema de gestión de pedidos Bocatto deberá permitir al Operador de llamadas registrar un pedido recibido por teléfono con sus productos, cantidades, observaciones y los datos del cliente, indicar si es para entrega a domicilio o retiro en el local, validar que estén los datos obligatorios y al menos un producto, y enviarlo a cocina en estado pendiente; si falta algún dato obligatorio, no deberá registrar el pedido y deberá señalar los campos que faltan."
+'/
+title Diagrama de clases REQ003 - Tomar pedido telefónico
+allowmixing
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #3B2A20
+  HeaderBackgroundColor #FDEBDD
+}
+actor "Operador de llamadas" as Operador
+class "PantallaPedidoTelefonico" <<boundary>> {
+  - productosSeleccionados: List<Producto>
+  - datosCliente: String
+  - tipoEntrega: String
+  - datosEntrega: String
+  - observaciones: String
+  + agregarProducto(producto: Producto, cantidad: int)
+  + ingresarDatosEntrega(datosCliente: String, datosEntrega: String)
+  + seleccionarTipoEntrega(tipoEntrega: String)
+  + clickRegistrarPedido()
+  + marcarCamposFaltantes(campos: List<String>)
+  + mostrarMensaje(mensaje: String)
+}
+class "ControlPedidoTelefonico" <<control>> {
+  + registrarPedidoTelefonico(productos: List<Producto>, cantidades: List<int>, datosCliente: String, tipoEntrega: String, datosEntrega: String, observaciones: String): Resultado
+  + validarPedido(productos: List<Producto>): boolean
+  + validarDatosObligatorios(datosCliente: String, tipoEntrega: String, datosEntrega: String): List<String>
+}
+class "Pedido" <<entity>> {
+  - id: String
+  - productos: List<Producto>
+  - cantidades: List<int>
+  - datosCliente: String
+  - tipoEntrega: String
+  - datosEntrega: String
+  - observaciones: String
+  - estado: String
+  + Pedido(productos: List<Producto>, cantidades: List<int>, datosCliente: String, tipoEntrega: String, datosEntrega: String, observaciones: String)
+  + calcularTotal(): double
+  + getEstado(): String
+}
+class "Producto" <<entity>> {
+  - id: String
+  - nombre: String
+  - precio: double
+  - disponible: boolean
+  + estaDisponible(): boolean
+}
+class "RepositorioPedido" <<repository>> {
+  + guardar(pedido: Pedido): void
+}
+class "PantallaCocina" <<boundary>> {
+  + notificarNuevoPedido(pedido: Pedido)
+}
+Operador --> PantallaPedidoTelefonico : usa
+PantallaPedidoTelefonico --> ControlPedidoTelefonico : solicita registro
+ControlPedidoTelefonico ..> Producto : consulta disponibilidad
+ControlPedidoTelefonico --> Pedido : crea
+ControlPedidoTelefonico --> RepositorioPedido : guarda
+ControlPedidoTelefonico ..> PantallaCocina : notifica
+Pedido "1" o-- "1..*" Producto : contiene
+note bottom of Pedido : estado inicial: pendiente\ntipoEntrega: domicilio o retiro
+note right of ControlPedidoTelefonico : si faltan datos del cliente,\nla dirección (en domicilio) o\nproductos, no registra el pedido\ny devuelve los campos que faltan
+@enduml
