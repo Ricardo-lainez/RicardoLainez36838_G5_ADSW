@@ -7,8 +7,14 @@ skinparam class {
   BorderColor #3B2A20
   HeaderBackgroundColor #FDEBDD
 }
-title Modelo de datos propuesto - Sistema Bocatto (RF002, RF004, RF005 y RF006)
+title Modelo de datos propuesto - Sistema Bocatto (RF001, RF002, RF003, RF004, RF005 y RF006)
 
+entity "USUARIO" as usuario {
+  * nombre_usuario : VARCHAR(50) <<PK>>
+  --
+  * contrasena : VARCHAR(255)
+  * rol : VARCHAR(25)
+}
 entity "MESA" as mesa {
   * numero_mesa : INT <<PK>>
   --
@@ -30,8 +36,12 @@ entity "PROMOCION" as promocion {
 entity "PEDIDO" as pedido {
   * id_pedido : INT <<PK>>
   --
-  * numero_mesa : INT <<FK>>
+  numero_mesa : INT <<FK>>
   * canal : VARCHAR(10)
+  nombre_cliente : VARCHAR(100)
+  telefono_cliente : VARCHAR(15)
+  tipo_entrega : VARCHAR(10)
+  direccion_entrega : VARCHAR(200)
   observaciones : VARCHAR(250)
   * estado : VARCHAR(25)
   metodo_pago : VARCHAR(25)
@@ -45,11 +55,20 @@ entity "DETALLE_PEDIDO" as detalle {
   * cantidad : INT
   * precio_unitario : DECIMAL(8,2)
 }
-mesa ||..o{ pedido : "tiene"
+mesa |o..o{ pedido : "tiene"
 pedido ||..|{ detalle : "contiene"
 producto ||..o{ detalle : "se pide en"
+note bottom of usuario
+rol: mesero, operador, cocinero,
+cajero o administrador
+end note
 note bottom of pedido
-canal: mesa o qr
+canal: mesa, telefono o qr
+numero_mesa: solo en mesa y qr
+nombre_cliente, telefono_cliente y tipo_entrega:
+obligatorios cuando el canal es telefono
+tipo_entrega: domicilio o retiro
+direccion_entrega: obligatoria si es domicilio
 estado: pendiente, en preparacion, listo,
 listo para entregar, pagado
 end note

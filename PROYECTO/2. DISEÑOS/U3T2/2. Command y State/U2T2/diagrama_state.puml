@@ -1,0 +1,34 @@
+@startuml
+skinparam classAttributeIconSize 0
+class Estudiante <<contexto>> {
+  -id: String {readOnly}
+  -apellidos: String
+  -nombres: String
+  -email: String
+  -notaP1: BigDecimal
+  -notaP2: BigDecimal
+  -notaP3: BigDecimal
+  -promedio: BigDecimal
+  -estado: EstadoAcademico
+  +actualizarDatos(...)
+  +getPromedio(): BigDecimal
+  +getResultado(): String
+  +estaAprobado(): boolean
+}
+interface EstadoAcademico {
+  +actualizar(promedio): EstadoAcademico
+  +getNombre(): String
+  +estaAprobado(): boolean
+}
+class Aprobado
+class NoAprobado
+Estudiante --> EstadoAcademico : delega comportamiento
+EstadoAcademico <|.. Aprobado
+EstadoAcademico <|.. NoAprobado
+Aprobado ..> NoAprobado : promedio < 14.00
+NoAprobado ..> Aprobado : promedio >= 14.00
+note bottom of Estudiante
+Promedio calculado con 2 decimales.
+Resultado sin edición manual.
+end note
+@enduml

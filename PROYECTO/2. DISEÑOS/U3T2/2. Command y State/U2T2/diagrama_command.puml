@@ -1,0 +1,32 @@
+@startuml
+skinparam classAttributeIconSize 0
+class CRUDEstudiantesGUI
+interface ComandoEstudiante {
+  +ejecutar(): String
+  +deshacer(): String
+  +fueExitoso(): boolean
+}
+class InvocadorComandos {
+  -historial: Deque<ComandoEstudiante>
+  +ejecutar(comando): String
+  +deshacerUltimo(): String
+}
+class RegistrarEstudianteComando
+class ActualizarEstudianteComando
+class EliminarEstudianteComando
+class ControlEstudiante
+class Estudiante
+CRUDEstudiantesGUI --> InvocadorComandos
+CRUDEstudiantesGUI ..> RegistrarEstudianteComando : crea
+CRUDEstudiantesGUI ..> ActualizarEstudianteComando : crea
+CRUDEstudiantesGUI ..> EliminarEstudianteComando : crea
+InvocadorComandos o--> ComandoEstudiante : historial
+ComandoEstudiante <|.. RegistrarEstudianteComando
+ComandoEstudiante <|.. ActualizarEstudianteComando
+ComandoEstudiante <|.. EliminarEstudianteComando
+RegistrarEstudianteComando --> ControlEstudiante : receptor
+ActualizarEstudianteComando --> ControlEstudiante : receptor
+EliminarEstudianteComando --> ControlEstudiante : receptor
+ActualizarEstudianteComando --> Estudiante : copia anterior
+EliminarEstudianteComando --> Estudiante : copia eliminada
+@enduml

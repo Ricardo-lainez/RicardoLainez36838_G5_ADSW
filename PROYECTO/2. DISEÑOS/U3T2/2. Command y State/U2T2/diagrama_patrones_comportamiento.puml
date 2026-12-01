@@ -1,0 +1,51 @@
+@startuml
+skinparam classAttributeIconSize 0
+package Presentación {
+  class CRUDEstudiantesGUI
+  class ReporteNoAprobados
+  class TablaEstudiantes
+  class MenuConsolaEstudiantes
+}
+package Lógica {
+  class ControlEstudiante
+  package Command {
+    interface ComandoEstudiante
+    class InvocadorComandos
+    class RegistrarEstudianteComando
+    class ActualizarEstudianteComando
+    class EliminarEstudianteComando
+  }
+  package State {
+    interface EstadoAcademico
+    class Aprobado
+    class NoAprobado
+  }
+}
+package Datos {
+  class RepositorioEstudiante
+}
+package Modelo {
+  class Estudiante
+}
+CRUDEstudiantesGUI --> InvocadorComandos
+MenuConsolaEstudiantes --> InvocadorComandos
+CRUDEstudiantesGUI --> ControlEstudiante : consultas
+CRUDEstudiantesGUI ..> ReporteNoAprobados : abre
+CRUDEstudiantesGUI *-- TablaEstudiantes
+ReporteNoAprobados *-- TablaEstudiantes
+ReporteNoAprobados --> ControlEstudiante : listarNoAprobados()
+InvocadorComandos o--> ComandoEstudiante
+ComandoEstudiante <|.. RegistrarEstudianteComando
+ComandoEstudiante <|.. ActualizarEstudianteComando
+ComandoEstudiante <|.. EliminarEstudianteComando
+RegistrarEstudianteComando --> ControlEstudiante
+ActualizarEstudianteComando --> ControlEstudiante
+EliminarEstudianteComando --> ControlEstudiante
+ControlEstudiante --> RepositorioEstudiante
+RepositorioEstudiante o--> Estudiante : copias
+Estudiante --> EstadoAcademico : contexto
+EstadoAcademico <|.. Aprobado
+EstadoAcademico <|.. NoAprobado
+Aprobado ..> NoAprobado : promedio < 14
+NoAprobado ..> Aprobado : promedio >= 14
+@enduml
