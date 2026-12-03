@@ -14,8 +14,8 @@ Matriz de marco de trabajo de historias de usuario (plantilla MTZHU de la asigna
 | REQ005 | Gestionar preparación del pedido | Cocinero | CU 0-4 | Sprint 3 (12 de noviembre al 14 de noviembre) | Terminado |
 | REQ006 | Cobrar pedido en la caja | Cajero | CU 0-5 | Sprint 4 (14 de noviembre al 17 de noviembre) | Terminado |
 | REQ001 | Autenticar en el sistema | Personal | CU 0-0 | Sprint 5 (18 de noviembre al 24 de noviembre) | Terminado |
-| REQ003 | Tomar pedido telefónico | Operador de llamadas | CU 0-2 | Sprint 6 (25 de noviembre al 1 de diciembre) | En proceso |
+| REQ003 | Tomar pedido telefónico | Operador de llamadas | CU 0-2 | Sprint 6 (25 de noviembre al 1 de diciembre) | Terminado |
 | REQ008 | Administrar configuración del sistema | Administrador | CU 0-7 | Sprint 7 (2 de diciembre al 8 de diciembre) | En proceso |
 | REQ007 | Consultar estado de pedido | Cliente | CU 0-6 | Sprint 8 (9 de diciembre al 15 de diciembre) | En proceso |
 
-Los sprints 1 a 5 están terminados. El sprint 6 está en curso y cierra el 1 de diciembre. Los sprints 7 y 8 están planificados, por eso su estado es "En proceso".
+Los sprints 1 a 6 están terminados. El sprint 7 está en curso y cierra el 8 de diciembre. El sprint 8 está planificado, por eso su estado es "En proceso".

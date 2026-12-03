@@ -13,6 +13,7 @@
 | RF004_pedido_qr.png | Realizar pedido por QR (cliente, vista de celular) |
 | RF005_cocina.png | Gestionar preparación del pedido (cocinero) |
 | RF006_caja.png | Cobrar pedido en la caja (cajero) |
+| RF008_menu_digital.png | Administrar configuración del sistema: panel del menú digital para agregar, editar o desactivar productos (administrador) |
 | modelo_datos.png / .puml | Modelo de datos propuesto para estos requisitos (incluye USUARIO para RF001 y los datos del cliente y de entrega para RF003) |
 
 Los productos y precios que aparecen son datos de ejemplo.
