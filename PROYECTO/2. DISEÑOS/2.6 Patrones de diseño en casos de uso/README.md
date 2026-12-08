@@ -2,6 +2,8 @@
 
 Se aplicaron dos patrones de comportamiento (Observer y Strategy) sobre las clases de análisis de la Guía 2. Se eligieron estos dos porque resuelven problemas que ya aparecen en los casos de uso. Command no se aplicó, y abajo se explica por qué.
 
+El trabajo se hizo del 1 al 8 de diciembre de 2026 (entrega el 8 de diciembre) y está en Jira como [SCRUM-67](https://36838-g5.atlassian.net/browse/SCRUM-67) en el Sprint 7, con las subtareas PAT-1 a PAT-4. La elección inicial de los patrones quedó en [SCRUM-66](https://36838-g5.atlassian.net/browse/SCRUM-66). Página en Confluence: [Patrones de diseño en los casos de uso de nivel 0](https://36838-g5.atlassian.net/wiki/spaces/3/pages/7045121).
+
 | Archivo | Patrón | Caso de uso |
 |---|---|---|
 | CU04_Observer_EstadoPedido.png / .puml | Observer | CU 0-4 Gestionar preparación del pedido, conectado con CU 0-1, CU 0-2, CU 0-3, CU 0-5 y CU 0-6 |
