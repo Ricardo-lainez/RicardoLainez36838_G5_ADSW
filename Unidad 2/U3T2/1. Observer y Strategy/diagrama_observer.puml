@@ -1,0 +1,58 @@
+@startuml
+title Patron Observer en U3T2 (logica/observer)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #0F9F7A
+}
+interface SujetoEventosEstudiante {
+  + agregarObservador(o): void
+  + quitarObservador(o): void
+  + notificarObservadores(evento): void
+}
+class ControlEstudiante <<sujeto concreto>> {
+  - observadores: List<ObservadorEstudiante>
+  + registrar(...): Resultado
+  + actualizar(...): Resultado
+  + eliminar(id): Resultado
+}
+interface ObservadorEstudiante {
+  + actualizar(evento: EventoEstudiante): void
+}
+class ObservadorAuditoriaEstudiante {
+  - bitacora: List<String>
+  + getBitacora(): List<String>
+}
+class ObservadorNotificacionEstudiante {
+  - ultimaNotificacion: String
+}
+class ObservadorEstadisticasEstudiante {
+  - promedios: Map<String, Double>
+  + getAprobados(): int
+  + getNoAprobados(): int
+  + getPromedioGeneral(): double
+}
+class CRUDEstudiantesGUI <<vista>> {
+  - alRecibirEvento(evento): void
+}
+class EventoEstudiante {
+  - tipo: TipoEventoEstudiante
+  - estudiante: Estudiante
+  - mensaje: String
+}
+enum TipoEventoEstudiante {
+  REGISTRADO
+  ACTUALIZADO
+  ELIMINADO
+}
+ControlEstudiante ..|> SujetoEventosEstudiante
+ControlEstudiante o-- "0..*" ObservadorEstudiante : avisa a
+ObservadorAuditoriaEstudiante ..|> ObservadorEstudiante
+ObservadorNotificacionEstudiante ..|> ObservadorEstudiante
+ObservadorEstadisticasEstudiante ..|> ObservadorEstudiante
+CRUDEstudiantesGUI ..> ObservadorEstudiante : se suscribe con alRecibirEvento
+ControlEstudiante ..> EventoEstudiante : crea
+EventoEstudiante --> TipoEventoEstudiante
+note bottom of ObservadorEstadisticasEstudiante : cuenta aprobados y no aprobados\nsolo con los avisos que recibe
+@enduml
