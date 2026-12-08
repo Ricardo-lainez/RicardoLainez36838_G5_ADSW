@@ -17,6 +17,8 @@ javac -d out (Get-ChildItem "bocatto" -Recurse -Filter *.java | Select-Object -E
 java -cp out bocatto.DemoPatronesBocatto
 ```
 
+En Windows también se puede hacer doble clic en `ejecutar_demo.bat`, que compila y ejecuta la demo en la consola.
+
 ## Salida obtenida
 
 ```text
