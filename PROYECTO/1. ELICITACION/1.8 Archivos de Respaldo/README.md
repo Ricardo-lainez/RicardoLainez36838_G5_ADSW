@@ -1,6 +1,6 @@
 # 1.8 Archivos de Respaldo
 
-Fichas de trazabilidad y modelado de los requisitos trabajados en los sprints 1 a 6. Para cada requisito se usó un modelo de lenguaje con un prompt de ingeniería que genera el código PlantUML de su diagrama de clases. El prompt original va dentro del código como comentario de metadatos (`/' ... '/`), para que el modelo quede ligado a su requisito.
+Fichas de trazabilidad y modelado de los 8 requisitos, en el orden de los sprints (Sprint 1 RF-01 hasta Sprint 9 RF-08). Para cada requisito se usó un modelo de lenguaje con un prompt de ingeniería que genera el código PlantUML de su diagrama de clases. El prompt original va dentro del código como comentario de metadatos (`/' ... '/`), para que el modelo quede ligado a su requisito.
 
 ## Especificación de los requisitos usados
 
@@ -21,7 +21,7 @@ Fichas de trazabilidad y modelado de los requisitos trabajados en los sprints 1 
 
 **Metadatos embebidos:** prompt original integrado en la cabecera del archivo fuente mediante etiquetas `/' ... '/` para asegurar la trazabilidad modelo-requisito.
 
-**Trazabilidad:** RF-01 (ERS) → CU 0-0 (Guía 1 y Guía 2) → historia REQ001 (MTZHU_G5_V1.1.xlsx) → SCRUM-44 en Jira (Sprint 5) → página en Confluence.
+**Trazabilidad:** RF-01 (ERS) → CU 0-0 (Guía 1 y Guía 2) → historia REQ001 (MTZHU_G5_V1.1.xlsx) → SCRUM-14 en Jira (Sprint 1) → página en Confluence.
 
 **Archivo de respaldo:** [REQ001_Autenticar.txt](https://github.com/Ricardo-lainez/RicardoLainez36838_G5_ADSW/blob/main/PROYECTO/1.%20ELICITACION/1.8%20Archivos%20de%20Respaldo/REQ001_Autenticar.txt)
 
@@ -35,7 +35,7 @@ Fichas de trazabilidad y modelado de los requisitos trabajados en los sprints 1 
 
 **Metadatos embebidos:** prompt original integrado en la cabecera del archivo fuente mediante etiquetas `/' ... '/` para asegurar la trazabilidad modelo-requisito.
 
-**Trazabilidad:** RF-02 (ERS) → CU 0-1 (Guía 1 y Guía 2) → historia REQ002 (MTZHU_G5_V1.xlsx) → SCRUM-14 en Jira (Sprint 1) → página en Confluence.
+**Trazabilidad:** RF-02 (ERS) → CU 0-1 (Guía 1 y Guía 2) → historia REQ002 (MTZHU_G5_V1.1.xlsx) → SCRUM-19 en Jira (Sprint 2) → página en Confluence.
 
 **Archivo de respaldo:** [REQ002_TomarPedidoMesa.txt](https://github.com/Ricardo-lainez/RicardoLainez36838_G5_ADSW/blob/main/PROYECTO/1.%20ELICITACION/1.8%20Archivos%20de%20Respaldo/REQ002_TomarPedidoMesa.txt)
 
@@ -49,7 +49,7 @@ Fichas de trazabilidad y modelado de los requisitos trabajados en los sprints 1 
 
 **Metadatos embebidos:** prompt original integrado en la cabecera del archivo fuente mediante etiquetas `/' ... '/` para asegurar la trazabilidad modelo-requisito.
 
-**Trazabilidad:** RF-03 (ERS) → CU 0-2 (Guía 1 y Guía 2) → historia REQ003 (MTZHU_G5_V1.1.xlsx) → SCRUM-50 en Jira (Sprint 6, subtareas SCRUM-51 a SCRUM-54) → página en Confluence.
+**Trazabilidad:** RF-03 (ERS) → CU 0-2 (Guía 1 y Guía 2) → historia REQ003 (MTZHU_G5_V1.1.xlsx) → SCRUM-27 en Jira (Sprint 3) → página en Confluence.
 
 **Archivo de respaldo:** [REQ003_TomarPedidoTelefonico.txt](https://github.com/Ricardo-lainez/RicardoLainez36838_G5_ADSW/blob/main/PROYECTO/1.%20ELICITACION/1.8%20Archivos%20de%20Respaldo/REQ003_TomarPedidoTelefonico.txt)
 
@@ -63,7 +63,7 @@ Fichas de trazabilidad y modelado de los requisitos trabajados en los sprints 1 
 
 **Metadatos embebidos:** prompt original integrado en la cabecera del archivo fuente mediante etiquetas `/' ... '/` para asegurar la trazabilidad modelo-requisito.
 
-**Trazabilidad:** RF-04 (ERS) → CU 0-3 (Guía 1 y Guía 2) → historia REQ004 (MTZHU_G5_V1.xlsx) → SCRUM-19 en Jira (Sprint 2) → página en Confluence.
+**Trazabilidad:** RF-04 (ERS) → CU 0-3 (Guía 1 y Guía 2) → historia REQ004 (MTZHU_G5_V1.1.xlsx) → SCRUM-31 en Jira (Sprint 4) → página en Confluence.
 
 **Archivo de respaldo:** [REQ004_PedidoQR.txt](https://github.com/Ricardo-lainez/RicardoLainez36838_G5_ADSW/blob/main/PROYECTO/1.%20ELICITACION/1.8%20Archivos%20de%20Respaldo/REQ004_PedidoQR.txt)
 
@@ -77,7 +77,7 @@ Fichas de trazabilidad y modelado de los requisitos trabajados en los sprints 1 
 
 **Metadatos embebidos:** prompt original integrado en la cabecera del archivo fuente mediante etiquetas `/' ... '/` para asegurar la trazabilidad modelo-requisito.
 
-**Trazabilidad:** RF-05 (ERS) → CU 0-4 (Guía 1 y Guía 2) → historia REQ005 (MTZHU_G5_V1.xlsx) → SCRUM-27 en Jira (Sprint 3) → página en Confluence.
+**Trazabilidad:** RF-05 (ERS) → CU 0-4 (Guía 1 y Guía 2) → historia REQ005 (MTZHU_G5_V1.1.xlsx) → SCRUM-44 en Jira (Sprint 5) → página en Confluence.
 
 **Archivo de respaldo:** [REQ005_PreparacionPedido.txt](https://github.com/Ricardo-lainez/RicardoLainez36838_G5_ADSW/blob/main/PROYECTO/1.%20ELICITACION/1.8%20Archivos%20de%20Respaldo/REQ005_PreparacionPedido.txt)
 
@@ -91,8 +91,12 @@ Fichas de trazabilidad y modelado de los requisitos trabajados en los sprints 1 
 
 **Metadatos embebidos:** prompt original integrado en la cabecera del archivo fuente mediante etiquetas `/' ... '/` para asegurar la trazabilidad modelo-requisito.
 
-**Trazabilidad:** RF-06 (ERS) → CU 0-5 (Guía 1 y Guía 2) → historia REQ006 (MTZHU_G5_V1.xlsx) → SCRUM-31 en Jira (Sprint 4) → página en Confluence.
+**Trazabilidad:** RF-06 (ERS) → CU 0-5 (Guía 1 y Guía 2) → historia REQ006 (MTZHU_G5_V1.1.xlsx) → SCRUM-50 en Jira (Sprint 6) → página en Confluence.
 
 **Archivo de respaldo:** [REQ006_CobroCaja.txt](https://github.com/Ricardo-lainez/RicardoLainez36838_G5_ADSW/blob/main/PROYECTO/1.%20ELICITACION/1.8%20Archivos%20de%20Respaldo/REQ006_CobroCaja.txt)
 
 **Diagrama:** [REQ006_CobroCaja.png](https://github.com/Ricardo-lainez/RicardoLainez36838_G5_ADSW/blob/main/PROYECTO/2.%20DISE%C3%91OS/2.5%20Diagramas%20de%20clases%20por%20requisito/REQ006_CobroCaja.png)
+
+## REQ007 y REQ008
+
+Fichas nuevas con el mismo prompt: `REQ007_ConsultarEstado.txt` (RF-07, CU 0-6, SCRUM-62 en el Sprint 8) y `REQ008_AdministrarConfiguracion.txt` (RF-08, CU 0-7, SCRUM-56 en el Sprint 9). Sus imágenes están en `2. DISEÑOS/2.5 Diagramas de clases por requisito`.

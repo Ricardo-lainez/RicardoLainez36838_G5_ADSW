@@ -1,16 +1,16 @@
 @startuml
 /'
 METADATOS DE TRAZABILIDAD
-Requisito: REQ004 (RF-04 de la ERS) - Realizar pedido por QR
+Requisito: REQ004 (RF-04 de la ERS) - Registro de pedidos por QR
 Caso de uso: CU 0-3 (Guía 1 y Guía 2)
-Historia de usuario: REQ004 en MTZHU_G5_V1.xlsx
-Jira: SCRUM-19 (Sprint 2)
+Historia de usuario: REQ004 en MTZHU_G5_V1.1.xlsx
+Jira: épica RF-04, historia SCRUM-31 (Sprint 4)
 
 Prompt: Actúa como un Analista de Software y Diseñador UML. Con base en el siguiente requisito atómico, genera el código PlantUML correspondiente a un Diagrama de Clases que modele la ontología básica de esta funcionalidad (frontera, controlador, entidades y persistencia desacoplada). Usa los nombres de las clases de análisis de la Guía 2 del proyecto Bocatto: PantallaMenuDigital, ControlPedidoQR, Pedido, Mesa, Producto, Promocion, RepositorioPedido.
 
 Requisito Atómico: "El sistema de gestión de pedidos Bocatto deberá permitir al Cliente escanear el código QR de su mesa, ver el menú digital con precios y promociones vigentes, elegir productos y cantidades y confirmar el pedido, que queda en estado pendiente y se envía a cocina."
 '/
-title Diagrama de clases REQ004 - Realizar pedido por QR
+title Diagrama de clases REQ004 - RF-04 Registro de pedidos por QR
 allowmixing
 skinparam classAttributeIconSize 0
 skinparam shadowing false

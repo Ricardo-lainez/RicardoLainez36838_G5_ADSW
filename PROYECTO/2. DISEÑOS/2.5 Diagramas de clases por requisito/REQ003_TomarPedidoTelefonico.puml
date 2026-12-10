@@ -1,16 +1,16 @@
 @startuml
 /'
 METADATOS DE TRAZABILIDAD
-Requisito: REQ003 (RF-03 de la ERS) - Tomar pedido telefónico
+Requisito: REQ003 (RF-03 de la ERS) - Registro de pedidos telefónicos
 Caso de uso: CU 0-2 (Guía 1 y Guía 2)
 Historia de usuario: REQ003 en MTZHU_G5_V1.1.xlsx
-Jira: SCRUM-50 (Sprint 6), subtareas SCRUM-51 a SCRUM-54
+Jira: épica RF-03, historia SCRUM-27 (Sprint 3)
 
 Prompt: Actúa como un Analista de Software y Diseñador UML. Con base en el siguiente requisito atómico, genera el código PlantUML correspondiente a un Diagrama de Clases que modele la ontología básica de esta funcionalidad (frontera, controlador, entidades y persistencia desacoplada). Usa los nombres de las clases de análisis de la Guía 2 del proyecto Bocatto: PantallaPedidoTelefonico, ControlPedidoTelefonico, Pedido, Producto, RepositorioPedido, PantallaCocina.
 
 Requisito Atómico: "El sistema de gestión de pedidos Bocatto deberá permitir al Operador de llamadas registrar un pedido recibido por teléfono con sus productos, cantidades, observaciones y los datos del cliente, indicar si es para entrega a domicilio o retiro en el local, validar que estén los datos obligatorios y al menos un producto, y enviarlo a cocina en estado pendiente; si falta algún dato obligatorio, no deberá registrar el pedido y deberá señalar los campos que faltan."
 '/
-title Diagrama de clases REQ003 - Tomar pedido telefónico
+title Diagrama de clases REQ003 - RF-03 Registro de pedidos telefónicos
 allowmixing
 skinparam classAttributeIconSize 0
 skinparam shadowing false

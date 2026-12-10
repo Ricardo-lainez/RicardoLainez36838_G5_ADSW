@@ -1,16 +1,16 @@
 @startuml
 /'
 METADATOS DE TRAZABILIDAD
-Requisito: REQ006 (RF-06 de la ERS) - Cobrar pedido en la caja
+Requisito: REQ006 (RF-06 de la ERS) - Cobro de pedidos
 Caso de uso: CU 0-5 (Guía 1 y Guía 2)
-Historia de usuario: REQ006 en MTZHU_G5_V1.xlsx
-Jira: SCRUM-31 (Sprint 4)
+Historia de usuario: REQ006 en MTZHU_G5_V1.1.xlsx
+Jira: épica RF-06, historia SCRUM-50 (Sprint 6)
 
 Prompt: Actúa como un Analista de Software y Diseñador UML. Con base en el siguiente requisito atómico, genera el código PlantUML correspondiente a un Diagrama de Clases que modele la ontología básica de esta funcionalidad (frontera, controlador, entidades y persistencia desacoplada). Usa los nombres de las clases de análisis de la Guía 2 del proyecto Bocatto: PantallaCaja, ControlCobro, Pedido, Mesa, RepositorioPedido.
 
 Requisito Atómico: "El sistema de gestión de pedidos Bocatto deberá permitir al Cajero buscar el pedido de una mesa por su número, verificar el detalle y el total, y registrar el método de pago (efectivo o digital/transferencia) solo si el pedido está listo, dejándolo en estado pagado."
 '/
-title Diagrama de clases REQ006 - Cobrar pedido en la caja
+title Diagrama de clases REQ006 - RF-06 Cobro de pedidos
 allowmixing
 skinparam classAttributeIconSize 0
 skinparam shadowing false

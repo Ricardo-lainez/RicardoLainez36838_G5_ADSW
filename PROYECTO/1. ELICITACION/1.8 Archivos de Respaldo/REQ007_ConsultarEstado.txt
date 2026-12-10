@@ -1,0 +1,61 @@
+@startuml
+/'
+METADATOS DE TRAZABILIDAD
+Requisito: REQ007 (RF-07 de la ERS) - Consultar estado del pedido
+Caso de uso: CU 0-6 (Guía 1 y Guía 2)
+Historia de usuario: REQ007 en MTZHU_G5_V1.1.xlsx
+Jira: épica RF-07, historia SCRUM-62 (Sprint 8)
+
+Prompt: Actúa como un Analista de Software y Diseñador UML. Con base en el siguiente requisito atómico, genera el código PlantUML correspondiente a un Diagrama de Clases que modele la ontología básica de esta funcionalidad (frontera, controlador, entidades y persistencia desacoplada). Usa los nombres de las clases de análisis de la Guía 2 del proyecto Bocatto: PantallaEstadoPedido, ControlConsultaEstado, Pedido, Mesa, RepositorioPedido y CentralNotificaciones.
+
+Requisito Atómico: "El sistema de gestión de pedidos Bocatto deberá permitir al Cliente consultar el estado actual de su pedido desde el aplicativo web escaneando el QR de su mesa, mostrando el progreso en tiempo real."
+'/
+title Diagrama de clases REQ007 - RF-07 Consultar estado del pedido
+allowmixing
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #3B2A20
+  HeaderBackgroundColor #FDEBDD
+}
+actor Cliente
+class "PantallaEstadoPedido" <<boundary>> {
+  - codigoQR: String
+  + escanearQR(codigoQR: String)
+  + clickConsultarEstado()
+  + mostrarEstado(estado: String)
+  + actualizar(evento: EventoPedido)
+}
+class "ControlConsultaEstado" <<control>> {
+  + consultarEstado(codigoQR: String): String
+  + validarQR(codigoQR: String): boolean
+}
+class "Mesa" <<entity>> {
+  - numero: int
+  - codigoQR: String
+  + getNumero(): int
+  + getCodigoQR(): String
+}
+class "Pedido" <<entity>> {
+  - id: String
+  - numeroMesa: int
+  - estado: String
+  + getEstado(): String
+}
+class "RepositorioPedido" <<repository>> {
+  + buscarPorMesa(numeroMesa: int): Pedido
+}
+class "CentralNotificaciones" <<control>> {
+  + suscribir(observador: ObservadorPedido)
+  + notificar(evento: EventoPedido)
+}
+Cliente --> PantallaEstadoPedido : escanea QR
+PantallaEstadoPedido --> ControlConsultaEstado : consulta
+ControlConsultaEstado --> Mesa : identifica la mesa
+ControlConsultaEstado --> RepositorioPedido : busca pedido activo
+RepositorioPedido --> Pedido : devuelve
+CentralNotificaciones ..> PantallaEstadoPedido : avisa cambios (Observer de CU 0-4)
+Mesa "1" -- "0..*" Pedido : tiene
+note bottom of PantallaEstadoPedido : si la mesa no tiene pedidos activos\no el QR no es válido, muestra un mensaje
+@enduml

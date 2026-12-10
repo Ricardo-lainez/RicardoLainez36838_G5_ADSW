@@ -1,16 +1,16 @@
 @startuml
 /'
 METADATOS DE TRAZABILIDAD
-Requisito: REQ005 (RF-05 de la ERS) - Gestionar preparación del pedido
+Requisito: REQ005 (RF-05 de la ERS) - Gestionar preparación de pedido
 Caso de uso: CU 0-4 (Guía 1 y Guía 2)
-Historia de usuario: REQ005 en MTZHU_G5_V1.xlsx
-Jira: SCRUM-27 (Sprint 3)
+Historia de usuario: REQ005 en MTZHU_G5_V1.1.xlsx
+Jira: épica RF-05, historia SCRUM-44 (Sprint 5)
 
 Prompt: Actúa como un Analista de Software y Diseñador UML. Con base en el siguiente requisito atómico, genera el código PlantUML correspondiente a un Diagrama de Clases que modele la ontología básica de esta funcionalidad (frontera, controlador, entidades y persistencia desacoplada). Usa los nombres de las clases de análisis de la Guía 2 del proyecto Bocatto: PantallaCocina, ControlPreparacion, Pedido, RepositorioPedido.
 
 Requisito Atómico: "El sistema de gestión de pedidos Bocatto deberá permitir al Cocinero ver los pedidos pendientes y cambiar su estado solo en la secuencia pendiente, en preparación, listo y listo para entregar, reflejando el nuevo estado para el personal y el cliente."
 '/
-title Diagrama de clases REQ005 - Gestionar preparación del pedido
+title Diagrama de clases REQ005 - RF-05 Gestionar preparación de pedido
 allowmixing
 skinparam classAttributeIconSize 0
 skinparam shadowing false

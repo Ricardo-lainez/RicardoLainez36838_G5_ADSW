@@ -1,16 +1,16 @@
 @startuml
 /'
 METADATOS DE TRAZABILIDAD
-Requisito: REQ001 (RF-01 de la ERS) - Autenticar en el sistema
+Requisito: REQ001 (RF-01 de la ERS) - Autenticación de usuarios en el sistema
 Caso de uso: CU 0-0 (Guía 1 y Guía 2)
 Historia de usuario: REQ001 en MTZHU_G5_V1.1.xlsx
-Jira: SCRUM-44 (Sprint 5)
+Jira: épica RF-01, historia SCRUM-14 (Sprint 1)
 
 Prompt: Actúa como un Analista de Software y Diseñador UML. Con base en el siguiente requisito atómico, genera el código PlantUML correspondiente a un Diagrama de Clases que modele la ontología básica de esta funcionalidad (frontera, controlador, entidades y persistencia desacoplada). Usa los nombres de las clases de análisis de la Guía 2 del proyecto Bocatto: PantallaLogin, ControlAutenticacion, Usuario, RepositorioUsuario.
 
 Requisito Atómico: "El sistema de gestión de pedidos Bocatto deberá permitir al personal del restaurante (Mesero, Operador, Cocinero, Cajero o Administrador) ingresar con su usuario y contraseña, validar que el usuario exista y que la contraseña sea correcta, y mostrar solo las funciones permitidas para su rol; si los datos están vacíos o son incorrectos, no deberá permitir el ingreso."
 '/
-title Diagrama de clases REQ001 - Autenticar en el sistema
+title Diagrama de clases REQ001 - RF-01 Autenticación de usuarios en el sistema
 allowmixing
 skinparam classAttributeIconSize 0
 skinparam shadowing false

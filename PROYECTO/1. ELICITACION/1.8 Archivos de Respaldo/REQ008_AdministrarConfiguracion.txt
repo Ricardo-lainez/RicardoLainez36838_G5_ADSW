@@ -1,0 +1,71 @@
+@startuml
+/'
+METADATOS DE TRAZABILIDAD
+Requisito: REQ008 (RF-08 de la ERS) - Administrar configuración del sistema
+Caso de uso: CU 0-7 (Guía 1 y Guía 2)
+Historia de usuario: REQ008 en MTZHU_G5_V1.1.xlsx
+Jira: épica RF-08, historia SCRUM-56 (Sprint 9)
+
+Prompt: Actúa como un Analista de Software y Diseñador UML. Con base en el siguiente requisito atómico, genera el código PlantUML correspondiente a un Diagrama de Clases que modele la ontología básica de esta funcionalidad (frontera, controlador, entidades y persistencia desacoplada). Usa los nombres de las clases de análisis de la Guía 2 del proyecto Bocatto: PantallaAdministracion, ControlConfiguracion, Producto, Mesa, Promocion, RepositorioConfiguracion y RepositorioPedido.
+
+Requisito Atómico: "El sistema de gestión de pedidos Bocatto deberá permitir al Administrador gestionar el menú digital (productos, precios y disponibilidad), asignar un código QR a cada mesa, registrar promociones vigentes y consultar reportes básicos de pedidos."
+'/
+title Diagrama de clases REQ008 - RF-08 Administrar configuración del sistema
+allowmixing
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #3B2A20
+  HeaderBackgroundColor #FDEBDD
+}
+actor Administrador
+class "PantallaAdministracion" <<boundary>> {
+  + editarProducto(nombre: String, precio: double, disponible: boolean)
+  + asignarQR(numeroMesa: int)
+  + registrarPromocion(descripcion: String, vigente: boolean)
+  + clickConsultarReportes()
+  + mostrarReporte(reporte: String)
+  + mostrarMensaje(mensaje: String)
+}
+class "ControlConfiguracion" <<control>> {
+  + guardarProducto(nombre: String, precio: double, disponible: boolean): Resultado
+  + asignarQR(numeroMesa: int): Resultado
+  + guardarPromocion(descripcion: String, vigente: boolean): Resultado
+  + consultarReportes(): String
+}
+class "Producto" <<entity>> {
+  - id: String
+  - nombre: String
+  - precio: double
+  - disponible: boolean
+  + actualizarDatos(nombre: String, precio: double, disponible: boolean): void
+}
+class "Mesa" <<entity>> {
+  - numero: int
+  - codigoQR: String
+  + asignarCodigoQR(codigoQR: String): void
+}
+class "Promocion" <<entity>> {
+  - id: String
+  - descripcion: String
+  - vigente: boolean
+  + estaVigente(): boolean
+}
+class "RepositorioConfiguracion" <<repository>> {
+  + guardarProducto(producto: Producto): void
+  + guardarMesa(mesa: Mesa): void
+  + guardarPromocion(promocion: Promocion): void
+}
+class "RepositorioPedido" <<repository>> {
+  + listarPedidos(): List<Pedido>
+}
+Administrador --> PantallaAdministracion : usa
+PantallaAdministracion --> ControlConfiguracion : guarda cambios
+ControlConfiguracion --> Producto : actualiza
+ControlConfiguracion --> Mesa : asigna QR
+ControlConfiguracion --> Promocion : registra
+ControlConfiguracion --> RepositorioConfiguracion : persiste
+ControlConfiguracion --> RepositorioPedido : lee para reportes
+note bottom of ControlConfiguracion : nombre y precio son obligatorios;\nsi falta uno no se guarda el cambio
+@enduml

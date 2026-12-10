@@ -1,16 +1,16 @@
 @startuml
 /'
 METADATOS DE TRAZABILIDAD
-Requisito: REQ002 (RF-02 de la ERS) - Tomar pedido en mesa
+Requisito: REQ002 (RF-02 de la ERS) - Registro de pedidos presenciales por mesa
 Caso de uso: CU 0-1 (Guía 1 y Guía 2)
-Historia de usuario: REQ002 en MTZHU_G5_V1.xlsx
-Jira: SCRUM-14 (Sprint 1)
+Historia de usuario: REQ002 en MTZHU_G5_V1.1.xlsx
+Jira: épica RF-02, historia SCRUM-19 (Sprint 2)
 
 Prompt: Actúa como un Analista de Software y Diseñador UML. Con base en el siguiente requisito atómico, genera el código PlantUML correspondiente a un Diagrama de Clases que modele la ontología básica de esta funcionalidad (frontera, controlador, entidades y persistencia desacoplada). Usa los nombres de las clases de análisis de la Guía 2 del proyecto Bocatto: PantallaPedido, ControlPedido, Pedido, Mesa, Producto, RepositorioPedido.
 
 Requisito Atómico: "El sistema de gestión de pedidos Bocatto deberá permitir al Mesero registrar el pedido de una mesa numerada con sus productos, cantidades y observaciones, validar que tenga al menos un producto, generar su identificador y dejarlo en estado pendiente para que lo vea cocina."
 '/
-title Diagrama de clases REQ002 - Tomar pedido en mesa
+title Diagrama de clases REQ002 - RF-02 Registro de pedidos presenciales por mesa
 allowmixing
 skinparam classAttributeIconSize 0
 skinparam shadowing false
