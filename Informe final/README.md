@@ -1,5 +1,6 @@
 # Informe final
 
-- `Informe_PARA_Bocatto_G5` y `Presentacion_PARA_Bocatto_G5`: informe y presentación del espacio P.A.R.A. en Notion. El informe se actualizó el 8 de diciembre con la verificación de los sprints en Jira, la división de las historias en subtareas y los patrones Observer y Strategy aplicados a los casos de uso de nivel 0.
-- `Presentacion_SegundoParcial_Bocatto_G5` (pptx y pdf): presentación del segundo parcial (actualizada al 8 de diciembre) con el objetivo SMART, la investigación, el P.A.R.A. actualizado, la planificación y verificación de los 8 sprints en Jira, cómo se dividió cada historia en subtareas, Confluence, el maquetado, los patrones Observer y Strategy con su implementación, las metodologías y la reflexión.
-- `Informe_Trazabilidad_G5.pdf`: informe de historias de usuario, los 8 sprints en Jira, Confluence y trazabilidad con prompt de los 4 requisitos terminados. La fuente LaTeX y sus imágenes están en `Informe Trazabilidad (LaTeX)/`.
+- `Informe_PARA_Bocatto_G5` (docx y pdf): informe del espacio P.A.R.A. en Notion, actualizado el 10 de diciembre con las correcciones de la docente: sprints en el orden del SRS desde CU 0-0, requisitos como épicas en Jira, la tabla Sprints de Jira en la pestaña Control, la planificación hasta el 5 de febrero de 2027 y los patrones Observer y Strategy implementados en el Sprint 7.
+- `Presentacion_SegundoParcial_Bocatto_G5` (pptx y pdf): presentación del segundo parcial, actualizada al 10 de diciembre con el mismo orden de sprints, capturas reales de Jira, Notion y Confluence, los patrones con su ejecución por consola, las metodologías y la reflexión.
+- `Presentacion_PARA_Bocatto_G5.pptx`: presentación del espacio P.A.R.A. del primer parcial.
+- `Informe_Trazabilidad_G5.pdf`: informe de historias de usuario y trazabilidad entregado el 13 de noviembre, antes del cambio de orden de los sprints. La fuente LaTeX y sus imágenes están en `Informe Trazabilidad (LaTeX)/`.

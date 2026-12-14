@@ -22,18 +22,19 @@ Repositorio del Grupo 5 de Análisis y Diseño de Software (NRC 36838, ESPE). Pr
 
 ## Planificación
 
-Cada sprint trabaja un requisito funcional. Los sprints 1 a 4 corresponden a los 4 casos de uso de nivel 0 desarrollados en la Guía 1 y la Guía 2 y están terminados. Los sprints 5 a 8 están planificados hasta el 15 de diciembre de 2026.
+Los sprints siguen el orden de los casos de uso de nivel 0 y la prioridad del SRS. El Sprint 1 es el inicio de sesión (CU 0-0), porque no se puede registrar un pedido sin saber quién lo toma. En Jira cada requisito funcional es una épica con su nombre del SRS y dentro tiene su historia de usuario y sus subtareas. Los sprints 1 a 6 terminaron seis requisitos y en el Sprint 7 se implementaron los patrones de diseño. RF-07 y RF-08 quedan planificados hasta el 5 de febrero de 2027.
 
-| Sprint | Fechas | Requisito | Estado |
-|---|---|---|---|
-| Sprint 1 | 8 de noviembre al 10 de noviembre | RF002 Tomar pedido en mesa | Terminado |
-| Sprint 2 | 10 de noviembre al 12 de noviembre | RF004 Realizar pedido por QR | Terminado |
-| Sprint 3 | 12 de noviembre al 14 de noviembre | RF005 Gestionar preparación del pedido | Terminado |
-| Sprint 4 | 14 de noviembre al 17 de noviembre | RF006 Cobrar pedido en la caja | Terminado |
-| Sprint 5 | 18 de noviembre al 24 de noviembre | RF001 Autenticar en el sistema | En proceso |
-| Sprint 6 | 25 de noviembre al 1 de diciembre | RF003 Tomar pedido telefónico | En proceso |
-| Sprint 7 | 2 de diciembre al 8 de diciembre | RF008 Administrar configuración del sistema | En proceso |
-| Sprint 8 | 9 de diciembre al 15 de diciembre | RF007 Consultar estado de pedido | En proceso |
+| Sprint | Fechas | Requisito del SRS | Caso de uso | Encargado | Estado |
+|---|---|---|---|---|---|
+| Sprint 1 | 8 al 10 de noviembre | RF-01 Autenticación de usuarios en el sistema | CU 0-0 | Marco Padilla | Terminado |
+| Sprint 2 | 10 al 12 de noviembre | RF-02 Registro de pedidos presenciales por mesa | CU 0-1 | Marco Padilla | Terminado |
+| Sprint 3 | 12 al 14 de noviembre | RF-03 Registro de pedidos telefónicos | CU 0-2 | Ricardo Laínez | Terminado |
+| Sprint 4 | 14 al 17 de noviembre | RF-04 Registro de pedidos por QR | CU 0-3 | Marco Padilla | Terminado |
+| Sprint 5 | 18 al 24 de noviembre | RF-05 Gestionar preparación de pedido | CU 0-4 | Ricardo Laínez | Terminado |
+| Sprint 6 | 25 de noviembre al 1 de diciembre | RF-06 Cobro de pedidos | CU 0-5 | Nelson Andino | Terminado |
+| Sprint 7 | 2 al 8 de diciembre | Patrones Observer (CU 0-4) y Strategy (CU 0-5) | CU 0-4 y CU 0-5 | Equipo | Terminado |
+| Sprint 8 | 9 de diciembre al 8 de enero | RF-07 Consultar estado del pedido | CU 0-6 | Nelson Andino | En curso |
+| Sprint 9 | 11 de enero al 5 de febrero de 2027 | RF-08 Administrar configuración del sistema | CU 0-7 | Ricardo Laínez | Planificado |
 
 ## Enlaces
 
