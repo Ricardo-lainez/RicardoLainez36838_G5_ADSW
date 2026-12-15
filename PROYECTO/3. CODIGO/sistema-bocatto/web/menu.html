@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menú digital · Bocatto</title>
+<link rel="icon" href="/img/logo.png">
+<link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body class="cuerpo-movil">
+<div class="movil" id="contenido"><div class="vacio">Cargando menú…</div></div>
+<script src="/js/comun.js"></script>
+<script>
+// CU 0-3 / RF-04: PantallaMenuDigital del cliente
+const qr = decodeURIComponent(location.pathname.split("/m/")[1] || "");
+const cont = document.getElementById("contenido");
+const cantidades = {};
+let datos = null;
+
+(async function () {
+  const r = await Bocatto.api("/qr/menu?qr=" + encodeURIComponent(qr));
+  if (r.ok === false) {
+    cont.innerHTML = `<div style="padding:20px"><div class="aviso error">${Bocatto.icono("alerta")}<div>${Bocatto.esc(r.mensaje)}</div></div></div>`;
+    return;
+  }
+  datos = r;
+  const categorias = [...new Set(r.productos.map(p => p.categoria))];
+  cont.innerHTML = `
+    <div class="hero-movil">
+      <div class="top">
+        <img src="/img/logo.png" alt="Bocatto">
+        <div><b>Bocatto Valley</b><small>Menú digital</small></div>
+        <div class="chapa-mesa"><small>Mesa</small><b>${r.mesa}</b></div>
+      </div>
+      <h1>¿Qué se te antoja hoy?</h1>
+      <p>Escoge tus platos y envía el pedido directo a la cocina.</p>
+    </div>
+    <div class="contenido-movil">
+      ${r.promociones.map(p => `<div class="promo"><div class="icono-promo">🎉</div><div><b>Promoción vigente</b><span>${Bocatto.esc(p.descripcion)}</span></div></div>`).join("")}
+      <nav class="categorias-movil">${categorias.map((c, i) => `<a href="#cat-${i}">${Bocatto.esc(c)}</a>`).join("")}</nav>
+      ${categorias.map((c, i) => `
+        <h3 class="titulo-cat" id="cat-${i}">${Bocatto.esc(c)}</h3>
+        ${r.productos.filter(p => p.categoria === c).map(p => {
+          const f = Bocatto.foto(p);
+          return `<div class="plato" id="plato-${p.id}">
+            <div class="foto" style="--tono:${f.tono}">${f.emoji}</div>
+            <div class="info"><div class="nombre">${Bocatto.esc(p.nombre)}</div><div class="precio">${Bocatto.dinero(p.precio)}</div></div>
+            <div class="contador"><button data-id="${p.id}" data-d="-1" aria-label="Quitar">−</button><span id="c-${p.id}">0</span><button data-id="${p.id}" data-d="1" aria-label="Agregar">+</button></div>
+          </div>`;
+        }).join("")}`).join("")}
+      <div class="tarjeta" style="margin-top:16px">
+        <label for="obs" style="margin-top:0">Observaciones</label><textarea id="obs" rows="2" placeholder="Ej.: sin hielo, sin cebolla"></textarea>
+        <div id="resultado"></div>
+      </div>
+    </div>
+    <div class="carrito">
+      <div class="cuenta-items" id="nItems">0</div>
+      <div class="datos-carrito"><small>Total de tu pedido</small><b id="total">$0.00</b></div>
+      <button class="boton" id="confirmar">${Bocatto.icono("enviar")}Confirmar</button>
+    </div>`;
+  cont.addEventListener("click", e => {
+    const b = e.target.closest("button[data-id]");
+    if (!b) return;
+    const id = b.dataset.id;
+    cantidades[id] = Math.max(0, (cantidades[id] || 0) + Number(b.dataset.d));
+    document.getElementById("c-" + id).textContent = cantidades[id];
+    document.getElementById("plato-" + id).classList.toggle("elegido", cantidades[id] > 0);
+    let total = 0, n = 0;
+    datos.productos.forEach(p => { total += p.precio * (cantidades[p.id] || 0); n += cantidades[p.id] || 0; });
+    document.getElementById("total").textContent = Bocatto.dinero(total);
+    document.getElementById("nItems").textContent = n;
+  });
+  document.getElementById("confirmar").onclick = async () => {
+    const items = Object.keys(cantidades).filter(k => cantidades[k] > 0).map(id => ({ id, cantidad: cantidades[id] }));
+    const res = await Bocatto.api("/qr/pedido", { qr, items, observaciones: document.getElementById("obs").value });
+    const salida = document.getElementById("resultado");
+    if (res.ok) {
+      salida.innerHTML = `<div class="aviso exito">${Bocatto.icono("ok")}<div>Tu pedido #${res.pedido.id} fue enviado a cocina</div></div>
+        <a class="boton secundario bloque" style="margin-top:12px" href="/estado?pedido=${res.pedido.id}">${Bocatto.icono("estado")}Ver el estado de mi pedido</a>`;
+      document.getElementById("confirmar").disabled = true;
+      salida.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      salida.innerHTML = `<div class="aviso error">${Bocatto.icono("alerta")}<div>${Bocatto.esc(res.mensaje)}</div></div>`;
+      salida.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
+})();
+</script>
+</body>
+</html>

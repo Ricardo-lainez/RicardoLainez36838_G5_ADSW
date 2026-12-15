@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estado de mi pedido · Bocatto</title>
+<link rel="icon" href="/img/logo.png">
+<link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body class="cuerpo-movil">
+<div class="movil" id="contenido" style="padding-bottom:40px"><div class="vacio">Buscando tu pedido…</div></div>
+<script src="/js/comun.js"></script>
+<script>
+// CU 0-6 / RF-07: PantallaEstadoPedido del cliente. Se actualiza sola (Observer).
+const params = new URLSearchParams(location.search);
+const cont = document.getElementById("contenido");
+let pedido = null;
+
+function pintar(p) {
+  pedido = p;
+  const paso = PASOS_ESTADO.find(x => x.clave === p.estado) || PASOS_ESTADO[0];
+  cont.innerHTML = `
+    <div class="hero-movil">
+      <div class="top">
+        <img src="/img/logo.png" alt="Bocatto">
+        <div><b>Bocatto Valley</b><small>${Bocatto.esc(p.origen)}</small></div>
+        <div class="chapa-mesa"><small>Pedido</small><b>#${p.id}</b></div>
+      </div>
+      <h1>Sigue tu pedido</h1>
+      <p>Esta pantalla cambia sola cuando la cocina avanza.</p>
+    </div>
+    <div class="contenido-movil">
+      <div class="tarjeta estado-hero">
+        <div class="icono-estado">${paso.emoji}</div>
+        <h2>${paso.titulo}</h2>
+        <p>${paso.detalle}</p>
+        <div style="margin-top:12px">${Bocatto.estado(p)}</div>
+      </div>
+      <div class="tarjeta" style="margin-top:14px">${dibujarProgreso(p)}</div>
+      <div class="tarjeta" style="margin-top:14px">
+        ${p.lineas.map(l => `<div class="linea"><span class="cant">${l.cantidad}×</span><span class="nom">${Bocatto.esc(l.producto)}</span><span class="sub">${Bocatto.dinero(l.subtotal)}</span></div>`).join("")}
+        <div class="total" style="margin-bottom:0"><span>Total</span><span>${Bocatto.dinero(p.total)}</span></div>
+      </div>
+      <p class="nota" style="text-align:center"><span class="en-vivo">En vivo</span><br>Última actualización ${p.actualizado}. No necesitas recargar la página.</p>
+    </div>`;
+}
+
+(async function () {
+  const ruta = params.has("qr") ? "/estado?qr=" + encodeURIComponent(params.get("qr")) : "/estado?pedido=" + encodeURIComponent(params.get("pedido") || "");
+  const r = await Bocatto.api(ruta);
+  if (!r.ok) {
+    cont.innerHTML = `<div style="padding:20px"><div class="aviso error">${Bocatto.icono("alerta")}<div>${Bocatto.esc(r.mensaje)}</div></div></div>`;
+    return;
+  }
+  pintar(r.pedido);
+  Bocatto.escuchar("cliente", ev => {
+    if (pedido && ev.pedido.id === pedido.id) {
+      pintar(ev.pedido);
+      Bocatto.sonido();
+    }
+  });
+})();
+</script>
+</body>
+</html>

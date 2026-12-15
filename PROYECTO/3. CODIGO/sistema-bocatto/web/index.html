@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iniciar sesión · Bocatto</title>
+<link rel="icon" href="/img/logo.png">
+<link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+<div class="pantalla-login">
+  <section class="login-marca">
+    <div class="logo-fila">
+      <img src="/img/logo.png" alt="Bocatto">
+      <div><b>Bocatto Valley</b><small>Sistema de Gestión de Pedidos</small></div>
+    </div>
+    <div>
+      <h2>Del pedido a la mesa, <em>sin papeles</em> y en tiempo real.</h2>
+      <p class="lema">Mesero, cocina, caja y cliente conectados en una sola plataforma. Cada pantalla se entera sola de lo que pasa con el pedido.</p>
+    </div>
+    <div class="rasgos" id="rasgos"></div>
+    <div class="login-pie">ESPE · Análisis y Diseño de Software · NRC 36838 · Grupo 5</div>
+  </section>
+  <section class="lado-form">
+    <div class="caja-login">
+      <div class="saludo">Bienvenido</div>
+      <h1>Iniciar sesión</h1>
+      <p class="sub">Ingresa con tu usuario del restaurante.</p>
+      <form id="formLogin" novalidate>
+        <label for="usuario">Usuario</label>
+        <div class="campo-icono" id="iUsuario"><input type="text" id="usuario" autocomplete="username" placeholder="Ej.: mesero01" autofocus></div>
+        <div class="texto-error" id="errUsuario" hidden>Ingresa tu usuario.</div>
+        <label for="contrasena">Contraseña</label>
+        <div class="campo-icono" id="iContrasena"><input type="password" id="contrasena" autocomplete="current-password" placeholder="••••••••"><button type="button" class="ojo" id="verClave" title="Mostrar contraseña"></button></div>
+        <div class="texto-error" id="errContrasena" hidden>Ingresa tu contraseña.</div>
+        <button class="boton grande bloque" type="submit" id="ingresar">Ingresar</button>
+        <div id="mensaje"></div>
+        <p class="nota" style="text-align:center">El sistema valida las credenciales y habilita las funciones según el rol.</p>
+      </form>
+      <details class="demo">
+        <summary id="resumenDemo">Usuarios de prueba</summary>
+        <div class="cuentas" id="cuentas"></div>
+      </details>
+    </div>
+  </section>
+</div>
+<script src="/js/comun.js"></script>
+<script>
+// CU 0-0 / RF-01: PantallaLogin
+const form = document.getElementById("formLogin");
+const campos = { usuario: document.getElementById("usuario"), contrasena: document.getElementById("contrasena") };
+const errores = { usuario: document.getElementById("errUsuario"), contrasena: document.getElementById("errContrasena") };
+const mensaje = document.getElementById("mensaje");
+const I = n => Bocatto.icono(n);
+document.getElementById("iUsuario").insertAdjacentHTML("afterbegin", I("usuario"));
+document.getElementById("iContrasena").insertAdjacentHTML("afterbegin", I("candado"));
+document.getElementById("verClave").innerHTML = I("ojo");
+document.getElementById("verClave").onclick = () => {
+  campos.contrasena.type = campos.contrasena.type === "password" ? "text" : "password";
+};
+document.getElementById("resumenDemo").insertAdjacentHTML("afterbegin", I("usuario"));
+document.getElementById("rasgos").innerHTML = [
+  ["mesa", "Pedidos en mesa", "Plano del salón"], ["qr", "Menú por QR", "El cliente pide solo"],
+  ["cocina", "Cocina en vivo", "Patrón Observer"], ["caja", "Cobro flexible", "Patrón Strategy"]
+].map(r => `<div class="rasgo"><div class="icono-rasgo">${I(r[0])}</div><div><b>${r[1]}</b><small>${r[2]}</small></div></div>`).join("");
+const CUENTAS = [["Mesero", "mesero01", "mesero123"], ["Operador", "operador01", "operador123"], ["Cocinero", "cocinero01", "cocinero123"],
+  ["Cajero", "cajero01", "cajero123"], ["Administrador", "admin", "admin123"]];
+document.getElementById("cuentas").innerHTML = CUENTAS.map(c =>
+  `<button type="button" class="cuenta" data-u="${c[1]}" data-p="${c[2]}"><span class="avatar">${c[0][0]}</span><span><b>${c[0]}</b><small>${c[1]} / ${c[2]}</small></span></button>`).join("");
+document.getElementById("cuentas").onclick = e => {
+  const b = e.target.closest(".cuenta");
+  if (!b) return;
+  campos.usuario.value = b.dataset.u;
+  campos.contrasena.value = b.dataset.p;
+};
+
+Bocatto.api("/sesion").then(r => { if (r.status === 200 && r.usuario) location.href = "/app"; }).catch(() => {});
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  Object.keys(campos).forEach(k => { campos[k].classList.remove("campo-error"); errores[k].hidden = true; });
+  mensaje.innerHTML = "";
+  const r = await Bocatto.api("/login", { usuario: campos.usuario.value, contrasena: campos.contrasena.value });
+  if (r.ok) {
+    location.href = "/app";
+    return;
+  }
+  (r.camposFaltantes || []).forEach(k => { campos[k].classList.add("campo-error"); errores[k].hidden = false; });
+  if (!r.camposFaltantes || !r.camposFaltantes.length) campos.contrasena.classList.add("campo-error");
+  mensaje.innerHTML = `<div class="aviso error">${Bocatto.esc(r.mensaje)}</div>`;
+});
+</script>
+</body>
+</html>

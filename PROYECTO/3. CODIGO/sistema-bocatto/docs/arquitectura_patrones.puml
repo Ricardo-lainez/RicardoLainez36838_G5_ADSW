@@ -1,0 +1,70 @@
+@startuml
+!pragma layout smetana
+title Sistema Bocatto - Observer (CU 0-4) y Strategy (CU 0-5) en el código
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #3B2A20
+  HeaderBackgroundColor #FDEBDD
+}
+skinparam packageBackgroundColor #FBF7F3
+
+package "logica.observer" {
+  interface ObservadorPedido {
+    + actualizar(evento: EventoPedido)
+    + getNombre(): String
+  }
+  class CentralNotificaciones <<Sujeto>> {
+    - observadores: List<ObservadorPedido>
+    + suscribir(o: ObservadorPedido)
+    + desuscribir(o: ObservadorPedido)
+    + publicar(evento: EventoPedido)
+  }
+  class EventoPedido {
+    - tipo: TipoEventoPedido
+    - pedido: Pedido
+    - estadoAnterior: EstadoPedido
+  }
+}
+
+package "presentacion.observadores" {
+  class PantallaCocina
+  class PantallaCaja
+  class PantallaEstadoPedido
+  class PantallaMesero
+}
+
+package "logica.control" {
+  class ControlPedido
+  class ControlPreparacion {
+    + cambiarEstado(id, nuevo): Resultado
+    + validarSecuencia(actual, nuevo): boolean
+  }
+  class ControlCobro <<Contexto>> {
+    - estrategias: Map<String, EstrategiaPago>
+    + registrarPago(id, metodo, datos): Resultado
+    + validarPedidoListo(p: Pedido): boolean
+  }
+}
+
+package "logica.strategy" {
+  interface EstrategiaPago {
+    + pagar(total: double, datos: DatosPago): ResultadoPago
+  }
+  class PagoEfectivo
+  class PagoDigital
+}
+
+CentralNotificaciones o--> "0..*" ObservadorPedido : avisa
+ObservadorPedido <|.. PantallaCocina
+ObservadorPedido <|.. PantallaCaja
+ObservadorPedido <|.. PantallaEstadoPedido
+ObservadorPedido <|.. PantallaMesero
+ControlPedido ..> CentralNotificaciones : publica pedido nuevo
+ControlPreparacion ..> CentralNotificaciones : publica cambio de estado
+ControlCobro ..> CentralNotificaciones : publica pago
+CentralNotificaciones ..> EventoPedido
+ControlCobro o--> EstrategiaPago : usa
+EstrategiaPago <|.. PagoEfectivo
+EstrategiaPago <|.. PagoDigital
+@enduml
