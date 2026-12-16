@@ -1,7 +1,6 @@
 package bocatto.logica.control;
 
 import bocatto.datos.RepositorioPedido;
-import bocatto.logica.BitacoraPatrones;
 import bocatto.logica.observer.CentralNotificaciones;
 import bocatto.logica.observer.EventoPedido;
 import bocatto.logica.observer.TipoEventoPedido;
@@ -60,14 +59,10 @@ public class ControlCobro {
         if (estrategia == null) {
             return Resultado.error("Selecciona un método de pago.");
         }
-        BitacoraPatrones.strategy("ControlCobro usa " + estrategia.getClass().getSimpleName()
-                + " para el pedido #" + pedido.getId() + String.format(" (total $%.2f)", pedido.calcularTotal()));
         ResultadoPago resultado = estrategia.pagar(pedido.calcularTotal(), datos);
         if (!resultado.isAprobado()) {
-            BitacoraPatrones.strategy(estrategia.getClass().getSimpleName() + " rechazó el pago: " + resultado.getMensaje());
             return Resultado.error(resultado.getMensaje());
         }
-        BitacoraPatrones.strategy(estrategia.getClass().getSimpleName() + " aprobó el pago: " + resultado.getDetalle());
         EstadoPedido anterior = pedido.getEstado();
         pedido.registrarPago(estrategia.getNombre(), resultado.getDetalle());
         repositorio.actualizar(pedido);

@@ -502,25 +502,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .barra-dato .relleno { background: linear-gradient(90deg, #f08a55, var(--naranja)); height: 100%; border-radius: 8px; animation: crece .8s cubic-bezier(.2, .8, .2, 1); transform-origin: left; }
 @keyframes crece { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-/* ================================================================ Monitor de patrones */
-.consola {
-  background: #1b1310; color: #f5e9df; font-family: "Cascadia Mono", Consolas, monospace; font-size: 13px;
-  border-radius: 0 0 16px 16px; padding: 14px 16px; height: 420px; overflow-y: auto; line-height: 1.6;
-}
-.consola div { animation: aparece .25s ease; }
-.ventana-consola { border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(27, 19, 16, .25); }
-.ventana-consola .barra-ventana { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: #2d211b; color: #b9a99c; font-size: 12px; font-weight: 600; }
-.ventana-consola .barra-ventana i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
-.consola .OBSERVER { color: #7ee0b0; }
-.consola .STRATEGY { color: #ffb37a; }
-.consola .SISTEMA { color: #b9a99c; }
-.patron { position: relative; overflow: hidden; }
-.patron::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--naranja); }
-.patron.observer::before { background: var(--verde-vivo); }
-.patron .cab-patron { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-.patron .cab-patron .icono-kpi { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--naranja-suave); color: var(--naranja-oscuro); }
-.patron.observer .cab-patron .icono-kpi { background: var(--verde-suave); color: var(--verde); }
-.patron .cab-patron small { display: block; color: var(--gris); font-size: 12.5px; font-weight: 600; }
+/* ================================================================ Etiquetas */
 .chip { display: inline-flex; align-items: center; gap: 6px; background: #f6f1ec; border-radius: 8px; padding: 5px 10px; margin: 3px 4px 3px 0; font-size: 12.5px; font-family: "Cascadia Mono", Consolas, monospace; color: var(--cafe); text-decoration: none; border: 1px solid #eee3d9; }
 a.chip:hover { border-color: var(--naranja); color: var(--naranja-oscuro); }
 

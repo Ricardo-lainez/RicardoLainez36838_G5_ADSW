@@ -26,7 +26,7 @@ Otros archivos:
 | Operador de llamadas | operador01 | operador123 | Pedido telefónico, estado de pedidos |
 | Cocinero | cocinero01 | cocinero123 | Cocina |
 | Cajero | cajero01 | cajero123 | Caja, estado de pedidos |
-| Administrador | admin | admin123 | Todo, más Administración y Monitor de patrones |
+| Administrador | admin | admin123 | Todo, más Administración |
 
 El cliente no necesita usuario. Entra con el QR de su mesa (por ejemplo `http://localhost:8080/m/BOC-M07`).
 
@@ -84,16 +84,14 @@ Los datos se guardan en `datos/bocatto.dat`, así no se pierden al cerrar el sis
 - **Cómo se ve:** cobra el pedido de $19.00 con $15 y sale rechazado. Con $20 se aprueba con $1.00 de cambio. Por transferencia sin comprobante se rechaza.
 - **Regla común:** "solo se cobra un pedido listo" está una sola vez en `ControlCobro`, para cualquier método.
 
-### Monitor de patrones
-
-Con el usuario `admin`, la opción **Monitor de patrones** muestra los observadores suscritos, las estrategias registradas y una bitácora en vivo con cada actuación de Observer y Strategy. Lo mismo se imprime en la consola del servidor.
+Los patrones no tienen una pantalla propia. El usuario solo ve lo que piden los requisitos y los patrones trabajan por dentro, en `src/bocatto/logica/observer` y `src/bocatto/logica/strategy`.
 
 ## Recorrido para la exposición (5 minutos)
 
-1. Correr `ejecutar.bat` y mostrar en la consola cómo se suscriben los 4 observadores.
-2. Abrir 4 pestañas: `mesero01`, `cocinero01`, `cajero01` y `admin` en Monitor de patrones.
+1. Correr `ejecutar.bat`.
+2. Abrir 4 pestañas: `mesero01`, `cocinero01`, `cajero01` y `admin`.
 3. Mesero: mesa 4, 2 hamburguesas, 1 papas, 2 limonadas. Registrar. La cocina lo recibe al instante.
 4. Abrir `http://localhost:8080/m/BOC-M07`, pedir desde el menú digital y entrar a "Ver el estado de mi pedido".
 5. Cocina: avanzar los pedidos. El cliente ve el cambio y la caja recibe los listos (Observer).
 6. Caja: cobrar con $15 (rechazo), con $20 ($1 de cambio) y otro por transferencia (Strategy).
-7. Mostrar la bitácora del Monitor y los reportes en Administración.
+7. Mostrar los reportes en Administración y, en el código, dónde está cada patrón.

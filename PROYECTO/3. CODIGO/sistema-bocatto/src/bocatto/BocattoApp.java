@@ -1,7 +1,6 @@
 package bocatto;
 
 import bocatto.datos.AlmacenDatos;
-import bocatto.logica.BitacoraPatrones;
 import bocatto.logica.observer.CentralNotificaciones;
 import bocatto.presentacion.CanalesTiempoReal;
 import bocatto.presentacion.ServidorWeb;
@@ -12,7 +11,6 @@ import java.io.FileDescriptor;
 import java.io.FileOutputStream;
 import java.io.PrintStream;
 import java.net.URI;
-import java.util.Collections;
 
 /**
  * Sistema de Gestión de Pedidos Bocatto Valley - Grupo 5, NRC 36838.
@@ -30,8 +28,6 @@ public class BocattoApp {
         System.out.println("==============================================================");
 
         AlmacenDatos.obtener();
-        BitacoraPatrones.agregarOyente(linea ->
-                CanalesTiempoReal.enviar("monitor", Collections.singletonMap("linea", linea)));
 
         // Patrón Observer: las pantallas se suscriben una sola vez a la central.
         CentralNotificaciones central = CentralNotificaciones.obtener();

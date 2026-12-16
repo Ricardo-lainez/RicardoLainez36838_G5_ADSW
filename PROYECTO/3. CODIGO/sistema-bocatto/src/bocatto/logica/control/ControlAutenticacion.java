@@ -1,7 +1,6 @@
 package bocatto.logica.control;
 
 import bocatto.datos.RepositorioUsuario;
-import bocatto.logica.BitacoraPatrones;
 import bocatto.modelo.Resultado;
 import bocatto.modelo.Rol;
 import bocatto.modelo.Usuario;
@@ -25,7 +24,6 @@ public class ControlAutenticacion {
         if (usuario == null || !usuario.validarContrasena(contrasena)) {
             return Resultado.error("Usuario o contraseña incorrectos.");
         }
-        BitacoraPatrones.sistema(usuario.getNombreUsuario() + " inició sesión como " + usuario.getRol().getNombre());
         return Resultado.exito("Bienvenido, " + usuario.getNombreCompleto(), usuario);
     }
 
@@ -36,7 +34,7 @@ public class ControlAutenticacion {
             case OPERADOR: return Arrays.asList("telefono", "estado");
             case COCINERO: return Arrays.asList("cocina");
             case CAJERO: return Arrays.asList("caja", "estado");
-            default: return Arrays.asList("mesa", "telefono", "cocina", "caja", "estado", "admin", "monitor");
+            default: return Arrays.asList("mesa", "telefono", "cocina", "caja", "estado", "admin");
         }
     }
 }

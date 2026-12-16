@@ -61,7 +61,7 @@ document.getElementById("verClave").onclick = () => {
 document.getElementById("resumenDemo").insertAdjacentHTML("afterbegin", I("usuario"));
 document.getElementById("rasgos").innerHTML = [
   ["mesa", "Pedidos en mesa", "Plano del salón"], ["qr", "Menú por QR", "El cliente pide solo"],
-  ["cocina", "Cocina en vivo", "Patrón Observer"], ["caja", "Cobro flexible", "Patrón Strategy"]
+  ["cocina", "Cocina en vivo", "Pedidos al instante"], ["caja", "Cobro en caja", "Efectivo o transferencia"]
 ].map(r => `<div class="rasgo"><div class="icono-rasgo">${I(r[0])}</div><div><b>${r[1]}</b><small>${r[2]}</small></div></div>`).join("");
 const CUENTAS = [["Mesero", "mesero01", "mesero123"], ["Operador", "operador01", "operador123"], ["Cocinero", "cocinero01", "cocinero123"],
   ["Cajero", "cajero01", "cajero123"], ["Administrador", "admin", "admin123"]];

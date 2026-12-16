@@ -7,8 +7,7 @@ const OPCIONES = [
   { clave: "cocina", texto: "Cocina", cu: "CU 0-4", icono: "cocina" },
   { clave: "caja", texto: "Caja", cu: "CU 0-5", icono: "caja" },
   { clave: "estado", texto: "Estado de pedidos", cu: "CU 0-6", icono: "estado" },
-  { clave: "admin", texto: "Administración", cu: "CU 0-7", icono: "admin" },
-  { clave: "monitor", texto: "Monitor de patrones", cu: "", icono: "monitor" }
+  { clave: "admin", texto: "Administración", cu: "CU 0-7", icono: "admin" }
 ];
 
 const app = {
@@ -49,7 +48,7 @@ const I = nombre => Bocatto.icono(nombre);
   const permitidas = OPCIONES.filter(o => sesion.permisos.includes(o.clave));
   $("#menuLateral").innerHTML = `<div class="seccion">Funciones de ${Bocatto.esc(sesion.rolNombre)}</div>` +
     permitidas.map(o => `<a href="#${o.clave}" data-clave="${o.clave}"><span class="icono-nav">${I(o.icono)}</span>${o.texto}<span class="cu">${o.cu}</span></a>`).join("") +
-    `<div class="pie-lateral"><b><span class="en-vivo">En línea</span></b>Las pantallas se actualizan solas con el patrón Observer. Solo ves las funciones de tu rol.</div>`;
+    `<div class="pie-lateral"><b><span class="en-vivo">En línea</span></b>Las pantallas se actualizan solas. Solo ves las funciones de tu rol.</div>`;
 
   // El mesero recibe avisos cuando un pedido de mesa está listo (observador PantallaMesero)
   if (sesion.permisos.includes("mesa")) {
@@ -76,7 +75,7 @@ function mostrarVista() {
   const clave = location.hash.slice(1);
   document.querySelectorAll("#menuLateral a").forEach(a => a.classList.toggle("activo", a.dataset.clave === clave));
   const vistas = { mesa: vistaMesa, telefono: vistaTelefono, cocina: vistaCocina, caja: vistaCaja,
-                   estado: vistaEstado, admin: vistaAdmin, monitor: vistaMonitor };
+                   estado: vistaEstado, admin: vistaAdmin };
   if (!app.usuario.permisos.includes(clave) || !vistas[clave]) {
     vista.innerHTML = aviso("error", "No tienes acceso a esta función.");
     return;
@@ -385,7 +384,7 @@ function vistaCocina() {
   let resaltar = null;
   let ultimos = [];
   vista.innerHTML = encabezado("Preparación de pedidos", "Tablero de la cocina. Los pedidos nuevos llegan solos y se avanzan en orden.", "CU 0-4 · RF-05",
-    `<span class="en-vivo">En vivo · Observer</span>`) + `
+    `<span class="en-vivo">En vivo</span>`) + `
     <div class="resumen-cocina" id="kpisCocina"></div>
     <div class="tablero-cocina" id="pedidos"></div>
     <div class="tarjeta" style="margin-top:22px">
@@ -473,7 +472,7 @@ function vistaCaja() {
   let pedido = null;
   let metodo = "efectivo";
   vista.innerHTML = encabezado("Cobrar pedido en la caja", "Busca el pedido por mesa o por número, escoge el método de pago y registra el cobro.", "CU 0-5 · RF-06",
-    `<span class="en-vivo">En vivo · Observer</span>`) + `
+    `<span class="en-vivo">En vivo</span>`) + `
     <div class="grilla-2">
       <div class="pila">
         <div class="tarjeta">
@@ -512,7 +511,7 @@ function vistaCaja() {
         </div>
         <button class="boton grande bloque verde" id="pagar" style="margin-top:20px">${I("ok")}Registrar pago</button>
         <div id="resultado"></div>
-        <div class="nota-regla">${I("capas")}<span>Cada método se valida con su propia estrategia (patrón Strategy). Solo se cobra un pedido que ya está listo.</span></div>
+        <div class="nota-regla">${I("capas")}<span>Solo se cobra un pedido que ya está listo. En efectivo se calcula el cambio y en transferencia se pide el número de comprobante.</span></div>
       </div>
     </div>`;
 
@@ -845,42 +844,4 @@ async function adminReportes() {
     await cargarMenu();
     adminReportes();
   };
-}
-
-// ------------------------------------------------------------------ Monitor de patrones
-
-async function vistaMonitor() {
-  const datos = await Bocatto.api("/monitor");
-  vista.innerHTML = encabezado("Monitor de patrones de diseño", "Aquí se ve en vivo cuándo actúa cada patrón mientras se usa el sistema.", "Observer · Strategy",
-    `<span class="en-vivo">En vivo</span>`) + `
-    <div class="grilla-2 mitad">
-      <div class="tarjeta patron observer">
-        <div class="cab-patron"><div class="icono-kpi">${I("campana")}</div><div><h3>Observer</h3><small>CU 0-4 Preparación del pedido</small></div></div>
-        <p class="nota" style="margin-top:0">Sujeto: <span class="chip">CentralNotificaciones</span><br>Los controles solo publican el evento y la central avisa a todas las pantallas suscritas.</p>
-        <div><b style="font-size:13px">Observadores suscritos</b><br>${datos.observadores.map(o => `<span class="chip">${o.nombre}</span>`).join("")}</div>
-        <div style="margin-top:10px"><b style="font-size:13px">Pantallas abiertas ahora</b><br>
-          ${Object.entries(datos.pantallasAbiertas).map(([k, v]) => `<span class="chip">${k}: ${v}</span>`).join("")}</div>
-      </div>
-      <div class="tarjeta patron">
-        <div class="cab-patron"><div class="icono-kpi">${I("capas")}</div><div><h3>Strategy</h3><small>CU 0-5 Cobro en caja</small></div></div>
-        <p class="nota" style="margin-top:0">Contexto: <span class="chip">ControlCobro</span> Interfaz: <span class="chip">EstrategiaPago</span><br>El cajero escoge el método y el control usa esa estrategia sin un if por cada forma de pago.</p>
-        <div><b style="font-size:13px">Estrategias registradas</b><br>${datos.estrategias.map(e => `<span class="chip">${e}</span>`).join("")}</div>
-      </div>
-    </div>
-    <div class="ventana-consola" style="margin-top:20px">
-      <div class="barra-ventana"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span style="margin-left:8px">Bitácora de patrones</span><span class="en-vivo" style="margin-left:auto">En vivo</span></div>
-      <div class="consola" id="consola"></div>
-    </div>
-    <p class="nota">Lo mismo se imprime en la consola del servidor. Abre otra pestaña, registra un pedido, cámbialo en cocina y cóbralo para ver cómo aparecen las líneas.</p>`;
-  const consola = $("#consola");
-  const agregar = linea => {
-    const tipo = (linea.match(/\[(\w+)\]/) || [])[1] || "";
-    const div = document.createElement("div");
-    div.className = tipo;
-    div.textContent = linea;
-    consola.appendChild(div);
-    consola.scrollTop = consola.scrollHeight;
-  };
-  datos.historial.forEach(agregar);
-  escucharEnVista("monitor", ev => agregar(ev.linea));
 }

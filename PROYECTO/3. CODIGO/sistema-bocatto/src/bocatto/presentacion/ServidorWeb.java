@@ -2,7 +2,6 @@ package bocatto.presentacion;
 
 import bocatto.datos.AlmacenDatos;
 import bocatto.datos.RepositorioPedido;
-import bocatto.logica.BitacoraPatrones;
 import bocatto.logica.control.*;
 import bocatto.logica.observer.CentralNotificaciones;
 import bocatto.logica.observer.ObservadorPedido;
@@ -101,7 +100,6 @@ public class ServidorWeb {
         }
         if (ruta.equals("/logout") && post) {
             Usuario u = Sesiones.buscar(cookie(ex));
-            if (u != null) BitacoraPatrones.sistema(u.getNombreUsuario() + " cerró sesión");
             Sesiones.cerrar(cookie(ex));
             ex.getResponseHeaders().add("Set-Cookie", "bocatto=; Path=/; Max-Age=0");
             responder(ex, 200, ok("Sesión cerrada"));
@@ -244,30 +242,6 @@ public class ServidorWeb {
             admin(ex, ruta.substring(6), post);
             return;
         }
-        if (ruta.equals("/monitor")) {
-            permiso(u, "monitor");
-            Map<String, Object> m = new LinkedHashMap<>();
-            m.put("historial", BitacoraPatrones.getHistorial());
-            List<Map<String, Object>> obs = new ArrayList<>();
-            for (ObservadorPedido o : CentralNotificaciones.obtener().getObservadores()) {
-                Map<String, Object> om = new LinkedHashMap<>();
-                om.put("nombre", o.getNombre());
-                obs.add(om);
-            }
-            m.put("observadores", obs);
-            List<String> estrategias = new ArrayList<>();
-            for (String k : controlCobro.getEstrategias().keySet()) {
-                estrategias.add(controlCobro.getEstrategias().get(k).getClass().getSimpleName());
-            }
-            m.put("estrategias", estrategias);
-            Map<String, Object> conectados = new LinkedHashMap<>();
-            for (String c : Arrays.asList("cocina", "caja", "mesero", "cliente")) {
-                conectados.put(c, CanalesTiempoReal.conectados(c));
-            }
-            m.put("pantallasAbiertas", conectados);
-            responder(ex, 200, m);
-            return;
-        }
         throw new AccesoDenegado(404, "Ruta no encontrada: " + ruta);
     }
 
@@ -302,7 +276,6 @@ public class ServidorWeb {
             return;
         } else if (ruta.equals("/reiniciar") && post) {
             AlmacenDatos.obtener().reiniciar();
-            BitacoraPatrones.sistema("Datos reiniciados por el administrador");
             responder(ex, 200, ok("Datos reiniciados"));
             return;
         }
@@ -333,7 +306,6 @@ public class ServidorWeb {
             case "cocina": return "cocina";
             case "caja": return "caja";
             case "mesero": return "mesa";
-            case "monitor": return "monitor";
             default: return "-";
         }
     }

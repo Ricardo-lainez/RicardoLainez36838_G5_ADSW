@@ -1,6 +1,5 @@
 package bocatto.presentacion.observadores;
 
-import bocatto.logica.BitacoraPatrones;
 import bocatto.logica.observer.EventoPedido;
 import bocatto.logica.observer.ObservadorPedido;
 import bocatto.presentacion.CanalesTiempoReal;
@@ -24,7 +23,6 @@ abstract class PantallaObservadora implements ObservadorPedido {
 
     /** Envía el aviso a todas las pestañas abiertas de esta pantalla. */
     protected void avisar(EventoPedido evento, String mensaje) {
-        BitacoraPatrones.observer(getNombre() + " recibió el aviso: " + mensaje);
         Map<String, Object> datos = new LinkedHashMap<>();
         datos.put("tipo", evento.getTipo().name());
         datos.put("mensaje", mensaje);

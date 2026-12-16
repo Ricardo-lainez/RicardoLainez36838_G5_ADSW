@@ -1,6 +1,5 @@
 package bocatto.logica.observer;
 
-import bocatto.logica.BitacoraPatrones;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -23,7 +22,6 @@ public final class CentralNotificaciones {
 
     public void suscribir(ObservadorPedido observador) {
         observadores.add(observador);
-        BitacoraPatrones.observer(observador.getNombre() + " se suscribió a la central");
     }
 
     public void desuscribir(ObservadorPedido observador) {
@@ -31,8 +29,6 @@ public final class CentralNotificaciones {
     }
 
     public void publicar(EventoPedido evento) {
-        BitacoraPatrones.observer("Central publica: " + evento.describir()
-                + " -> avisa a " + observadores.size() + " observadores");
         for (ObservadorPedido observador : observadores) {
             observador.actualizar(evento);
         }

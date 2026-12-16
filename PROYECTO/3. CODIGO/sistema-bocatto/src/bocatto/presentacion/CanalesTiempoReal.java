@@ -13,7 +13,7 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * Mantiene abiertas las conexiones de las pantallas web (Server-Sent Events) por canal:
- * cocina, caja, mesero, cliente y monitor. Las pantallas observadoras escriben aquí y
+ * cocina, caja, mesero y cliente. Las pantallas observadoras escriben aquí y
  * el navegador se actualiza solo, sin recargar la página.
  */
 public final class CanalesTiempoReal {
