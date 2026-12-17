@@ -59,6 +59,14 @@ function pintar(p) {
       Bocatto.sonido();
     }
   });
+  // Respaldo: cada 3 segundos revisa si la cocina avanzó el pedido, sin recargar la página
+  Bocatto.sincronizar(async () => {
+    const r2 = await Bocatto.api("/estado?pedido=" + pedido.id);
+    if (r2.ok && (r2.pedido.estado !== pedido.estado || r2.pedido.actualizado !== pedido.actualizado)) {
+      pintar(r2.pedido);
+      Bocatto.sonido();
+    }
+  }, 3000);
 })();
 </script>
 </body>

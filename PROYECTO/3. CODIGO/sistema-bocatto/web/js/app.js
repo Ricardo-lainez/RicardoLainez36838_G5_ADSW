@@ -47,7 +47,7 @@ const I = nombre => Bocatto.icono(nombre);
   // CU 0-0: el menú lateral muestra solo las funciones del rol
   const permitidas = OPCIONES.filter(o => sesion.permisos.includes(o.clave));
   $("#menuLateral").innerHTML = `<div class="seccion">Funciones de ${Bocatto.esc(sesion.rolNombre)}</div>` +
-    permitidas.map(o => `<a href="#${o.clave}" data-clave="${o.clave}"><span class="icono-nav">${I(o.icono)}</span>${o.texto}<span class="cu">${o.cu}</span></a>`).join("") +
+    permitidas.map(o => `<a href="#${o.clave}" data-clave="${o.clave}"><span class="icono-nav">${I(o.icono)}</span>${o.texto}</a>`).join("") +
     `<div class="pie-lateral"><b><span class="en-vivo">En línea</span></b>Las pantallas se actualizan solas. Solo ves las funciones de tu rol.</div>`;
 
   // El mesero recibe avisos cuando un pedido de mesa está listo (observador PantallaMesero)
@@ -232,12 +232,13 @@ function comandaHtml(tituloComanda, subtitulo, icono, derechaHtml, botonTexto, e
 
 function vistaMesa() {
   let mesaSeleccionada = null;
-  vista.innerHTML = encabezado("Tomar pedido en mesa", "Escoge la mesa en el plano del salón, agrega los productos y envía la comanda a cocina.", "CU 0-1 · RF-02") + `
+  vista.innerHTML = encabezado("Tomar pedido en mesa", "Escoge la mesa en el plano del salón, agrega los productos y envía la comanda a cocina.", "") + `
     <div class="grilla-2">
       <div class="pila">
         <div class="tarjeta">
-          ${titulo("Plano del salón", 1, `<div class="leyenda"><span><i style="background:var(--verde-vivo)"></i>Libre</span><span><i style="background:var(--amarillo-vivo)"></i>Pendiente</span><span><i style="background:var(--azul-vivo)"></i>En cocina</span><span><i style="background:#0a5c40"></i>Lista</span></div>`)}
+          ${titulo("Plano del salón", 1, `<div class="leyenda"><span><i style="background:var(--verde-vivo)"></i>Libre</span><span><i style="background:var(--amarillo-vivo)"></i>Pendiente</span><span><i style="background:var(--azul-vivo)"></i>En cocina</span><span><i style="background:#0a5c40"></i>Lista</span><span><i style="background:#7c5cff"></i>Pagada</span></div>`)}
           <div class="salon" id="salon"></div>
+          <div id="accionMesa"></div>
         </div>
         <div class="tarjeta">
           ${titulo("Productos del menú", 2)}
@@ -245,21 +246,37 @@ function vistaMesa() {
         </div>
       </div>
       ${comandaHtml("Nueva comanda", "Selecciona una mesa", "ticket", `<span>Mesa</span><b>–</b>`, "Registrar y enviar a cocina",
-        `<div class="nota-regla">${I("info")}<span>Regla del CU 0-1: el pedido debe tener al menos un producto y una mesa seleccionada.</span></div>`)}
+        `<div class="nota-regla">${I("info")}<span>El pedido debe tener al menos un producto y una mesa seleccionada.</span></div>`)}
     </div>`;
 
+  let salonActual = [];
+  function pintarAccionMesa() {
+    const m = salonActual.find(x => x.numero === mesaSeleccionada);
+    $("#accionMesa").innerHTML = m && m.puedeLiberar
+      ? `<div class="liberar-mesa">${I("info")}<span>La mesa ${m.numero} ya pagó. Cuando el cliente se vaya, libérala para el siguiente.</span><button class="boton chico" id="liberarMesa">Liberar mesa ${m.numero}</button></div>`
+      : "";
+    const b = $("#liberarMesa");
+    if (b) b.onclick = async () => {
+      const r = await Bocatto.api("/mesa/liberar", { mesa: m.numero });
+      $("#resultado").innerHTML = aviso(r.ok ? "exito" : "error", Bocatto.esc(r.mensaje));
+      pintarSalon();
+    };
+  }
   async function pintarSalon() {
     const salon = await Bocatto.api("/salon");
+    if (JSON.stringify(salon) === JSON.stringify(salonActual) && $("#salon").innerHTML) return;
+    salonActual = salon;
     $("#salon").innerHTML = salon.map(m => {
       const p = m.pedido;
       const clase = p ? "ocupada " + p.estado : "libre";
-      const texto = p ? p.estadoEtiqueta : "Libre";
+      const texto = p ? (p.estado === "PAGADO" ? "pagada · ocupada" : p.estadoEtiqueta) : "Libre";
       return `<button class="mesa ${clase} ${m.numero === mesaSeleccionada ? "activa" : ""}" data-mesa="${m.numero}" title="Mesa ${m.numero}">
         ${m.pedidosActivos > 1 ? `<span class="globo">${m.pedidosActivos}</span>` : ""}
         <span class="dibujo"><i class="silla s1"></i><i class="silla s2"></i><i class="silla s3"></i><i class="silla s4"></i><span class="tablero">${m.numero}</span></span>
         <span class="rotulo"><i></i>${Bocatto.esc(texto)}</span>
       </button>`;
     }).join("");
+    pintarAccionMesa();
   }
 
   const armador = crearArmador($("#productos"), actualizar);
@@ -277,6 +294,7 @@ function vistaMesa() {
     if (!b) return;
     mesaSeleccionada = Number(b.dataset.mesa);
     vista.querySelectorAll(".mesa").forEach(x => x.classList.toggle("activa", x === b));
+    pintarAccionMesa();
     actualizar();
   });
   $("#registrar").onclick = async () => {
@@ -296,6 +314,7 @@ function vistaMesa() {
   };
   // El plano se refresca cuando cambia el estado de cualquier pedido
   escucharEnVista("cliente", () => pintarSalon());
+  app.temporizadores.push(Bocatto.sincronizar(pintarSalon, 3000));
   pintarSalon();
   actualizar();
 }
@@ -304,7 +323,7 @@ function vistaMesa() {
 
 function vistaTelefono() {
   let tipo = "domicilio";
-  vista.innerHTML = encabezado("Tomar pedido telefónico", "Registra el pedido que el cliente hace por llamada. Los datos marcados son obligatorios.", "CU 0-2 · RF-03") + `
+  vista.innerHTML = encabezado("Tomar pedido telefónico", "Registra el pedido que el cliente hace por llamada. Los datos marcados son obligatorios.", "") + `
     <div class="grilla-2">
       <div class="pila">
         <div class="tarjeta">
@@ -383,7 +402,7 @@ function vistaTelefono() {
 function vistaCocina() {
   let resaltar = null;
   let ultimos = [];
-  vista.innerHTML = encabezado("Preparación de pedidos", "Tablero de la cocina. Los pedidos nuevos llegan solos y se avanzan en orden.", "CU 0-4 · RF-05",
+  vista.innerHTML = encabezado("Preparación de pedidos", "Tablero de la cocina. Los pedidos nuevos llegan solos y se avanzan en orden.", "",
     `<span class="en-vivo">En vivo</span>`) + `
     <div class="resumen-cocina" id="kpisCocina"></div>
     <div class="tablero-cocina" id="pedidos"></div>
@@ -455,6 +474,11 @@ function vistaCocina() {
     }
     cargar();
   });
+  // Respaldo: si un aviso no llega, la cocina igual se pone al día sola
+  app.temporizadores.push(Bocatto.sincronizar(async () => {
+    const pedidos = await Bocatto.api("/cocina/pedidos");
+    if (JSON.stringify(pedidos) !== JSON.stringify(ultimos)) cargar();
+  }, 3000));
   // Los minutos de espera avanzan sin recargar
   app.temporizadores.push(setInterval(() => {
     vista.querySelectorAll(".tiempo[data-desde]").forEach(t => {
@@ -471,7 +495,7 @@ function vistaCocina() {
 function vistaCaja() {
   let pedido = null;
   let metodo = "efectivo";
-  vista.innerHTML = encabezado("Cobrar pedido en la caja", "Busca el pedido por mesa o por número, escoge el método de pago y registra el cobro.", "CU 0-5 · RF-06",
+  vista.innerHTML = encabezado("Cobrar pedido en la caja", "Busca el pedido por mesa o por número, escoge el método de pago y registra el cobro.", "",
     `<span class="en-vivo">En vivo</span>`) + `
     <div class="grilla-2">
       <div class="pila">
@@ -602,6 +626,12 @@ function vistaCaja() {
     if (ev.tipo === "ESTADO_CAMBIADO") Bocatto.toast("Caja", ev.mensaje, true);
     cargarPorCobrar();
   });
+  let firmaCaja = "";
+  app.temporizadores.push(Bocatto.sincronizar(async () => {
+    const lista = await Bocatto.api("/caja/pendientes");
+    const firma = JSON.stringify(lista);
+    if (firma !== firmaCaja) { firmaCaja = firma; cargarPorCobrar(); }
+  }, 3000));
   cargarPorCobrar();
 }
 
@@ -609,7 +639,7 @@ function vistaCaja() {
 
 function vistaEstado() {
   let actual = null;
-  vista.innerHTML = encabezado("Estado de pedidos", "Consulta en qué va un pedido. Es lo mismo que ve el cliente desde su celular.", "CU 0-6 · RF-07") + `
+  vista.innerHTML = encabezado("Estado de pedidos", "Consulta en qué va un pedido. Es lo mismo que ve el cliente desde su celular.", "") + `
     <div class="grilla-2">
       <div class="tarjeta">
         ${titulo("Consultar pedido", 1)}
@@ -643,12 +673,17 @@ function vistaEstado() {
     else $("#resultado").innerHTML = aviso("error", Bocatto.esc(r.mensaje));
   };
   escucharEnVista("cliente", ev => { if (actual && ev.pedido.id === actual.id) pintar(ev.pedido); });
+  app.temporizadores.push(Bocatto.sincronizar(async () => {
+    if (!actual) return;
+    const r = await Bocatto.api("/estado?pedido=" + actual.id);
+    if (r.ok && (r.pedido.estado !== actual.estado || r.pedido.actualizado !== actual.actualizado)) pintar(r.pedido);
+  }, 3000));
 }
 
 // ------------------------------------------------------------------ CU 0-7 Administración
 
 function vistaAdmin() {
-  vista.innerHTML = encabezado("Administración", "Menú digital, códigos QR de las mesas, promociones y reportes.", "CU 0-7 · RF-08") + `
+  vista.innerHTML = encabezado("Administración", "Menú digital, códigos QR de las mesas, promociones y reportes.", "") + `
     <div class="pestanas" id="pestanas">
       <button data-p="menu" class="activo">${I("menu")}Menú digital</button>
       <button data-p="mesas">${I("qr")}Mesas y QR</button>

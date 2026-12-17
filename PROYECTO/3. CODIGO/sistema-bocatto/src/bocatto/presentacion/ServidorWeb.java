@@ -161,9 +161,12 @@ public class ServidorWeb {
             List<Map<String, Object>> salon = new ArrayList<>();
             for (Mesa mesa : controlConfiguracion.listarMesas()) {
                 Map<String, Object> m = Mapeador.mesa(mesa);
-                List<Pedido> activos = repositorioPedido.buscarPorMesa(mesa.getNumero());
+                List<Pedido> activos = repositorioPedido.buscarOcupandoMesa(mesa.getNumero());
+                boolean todoPagado = !activos.isEmpty();
+                for (Pedido p : activos) if (p.getEstado() != EstadoPedido.PAGADO) todoPagado = false;
                 m.put("pedidosActivos", activos.size());
                 m.put("pedido", activos.isEmpty() ? null : Mapeador.pedido(activos.get(0)));
+                m.put("puedeLiberar", todoPagado);
                 salon.add(m);
             }
             responder(ex, 200, salon);
@@ -176,6 +179,13 @@ public class ServidorWeb {
             Map<String, Object> b = cuerpo(ex);
             Resultado r = controlPedido.registrarPedido(entero(b, "mesa"), items(b), texto(b, "observaciones"),
                     u.getNombreUsuario());
+            responder(ex, r.isExito() ? 200 : 400, Mapeador.resultado(r));
+            return;
+        }
+        // CU 0-1: el mesero libera la mesa cuando el cliente se va
+        if (ruta.equals("/mesa/liberar") && post) {
+            permiso(u, "mesa");
+            Resultado r = controlPedido.liberarMesa(entero(cuerpo(ex), "mesa"));
             responder(ex, r.isExito() ? 200 : 400, Mapeador.resultado(r));
             return;
         }

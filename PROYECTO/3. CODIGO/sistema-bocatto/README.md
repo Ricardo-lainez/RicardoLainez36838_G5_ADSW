@@ -15,7 +15,7 @@ Para abrirlo desde un celular conectado al mismo WiFi, usa la dirección que sal
 
 Otros archivos:
 - `compilar.bat` vuelve a generar `bocatto.jar` desde el código fuente.
-- `pruebas.bat` corre las 24 pruebas de los casos de uso y de los patrones.
+- `pruebas.bat` corre las 25 pruebas de los casos de uso y de los patrones.
 - Para empezar desde cero, borra la carpeta `datos` o usa "Reiniciar datos de demostración" en Administración > Reportes.
 
 ## Usuarios de prueba

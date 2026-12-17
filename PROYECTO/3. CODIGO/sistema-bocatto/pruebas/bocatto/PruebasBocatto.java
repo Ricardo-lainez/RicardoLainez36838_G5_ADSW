@@ -1,5 +1,6 @@
 package bocatto;
 
+import bocatto.datos.RepositorioPedido;
 import bocatto.logica.control.*;
 import bocatto.logica.observer.CentralNotificaciones;
 import bocatto.logica.observer.EventoPedido;
@@ -88,6 +89,10 @@ public class PruebasBocatto {
                 caja.registrarPago(p.getId(), "digital", new DatosPago(0, "TRX-1234")).isExito()
                         && p.getEstado() == EstadoPedido.PAGADO);
         verificar("Observer: la central avisó el pago", avisos.contains("PEDIDO_PAGADO"));
+        verificar("CU 0-1 la mesa sigue ocupada después del pago hasta liberarla",
+                !new RepositorioPedido().buscarOcupandoMesa(4).isEmpty()
+                        && pedidos.liberarMesa(4).isExito()
+                        && new RepositorioPedido().buscarOcupandoMesa(4).isEmpty());
 
         // CU 0-6
         verificar("CU 0-6 consulta el estado por número",

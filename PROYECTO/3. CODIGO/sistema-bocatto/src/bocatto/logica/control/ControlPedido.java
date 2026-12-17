@@ -31,4 +31,22 @@ public class ControlPedido {
         CentralNotificaciones.obtener().publicar(new EventoPedido(TipoEventoPedido.PEDIDO_REGISTRADO, pedido, null));
         return Resultado.exito("Pedido #" + pedido.getId() + " registrado en estado pendiente", pedido);
     }
+
+    /** El mesero deja la mesa libre cuando el cliente se va. Solo se puede si todos sus pedidos ya están pagados. */
+    public Resultado liberarMesa(int numeroMesa) {
+        List<Pedido> ocupando = repositorioPedido.buscarOcupandoMesa(numeroMesa);
+        if (ocupando.isEmpty()) {
+            return Resultado.error("La mesa " + numeroMesa + " ya está libre.");
+        }
+        for (Pedido p : ocupando) {
+            if (p.getEstado() != EstadoPedido.PAGADO) {
+                return Resultado.error("La mesa " + numeroMesa + " tiene el pedido #" + p.getId() + " sin cobrar. Primero se cobra en caja.");
+            }
+        }
+        for (Pedido p : ocupando) {
+            p.liberarMesa();
+            repositorioPedido.actualizar(p);
+        }
+        return Resultado.exito("Mesa " + numeroMesa + " liberada. Ya se puede usar para otro cliente.", null);
+    }
 }

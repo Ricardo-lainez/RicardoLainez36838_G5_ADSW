@@ -28,6 +28,7 @@ public class Pedido implements Serializable {
     private LocalDateTime ultimaActualizacion;
     private String metodoPago;
     private String detallePago;
+    private boolean mesaLiberada;
 
     public Pedido(String id, CanalPedido canal, int numeroMesa, List<LineaPedido> lineas,
                   String observaciones, String registradoPor) {
@@ -67,6 +68,14 @@ public class Pedido implements Serializable {
         this.detallePago = detallePago;
         cambiarEstado(EstadoPedido.PAGADO);
     }
+
+    /** El mesero libera la mesa cuando el cliente ya se fue. Hasta entonces la mesa sigue ocupada aunque esté pagado. */
+    public void liberarMesa() {
+        this.mesaLiberada = true;
+        this.ultimaActualizacion = LocalDateTime.now();
+    }
+
+    public boolean isMesaLiberada() { return mesaLiberada; }
 
     /** Texto corto para saber de dónde viene el pedido: "Mesa 4", "Teléfono · entrega", etc. */
     public String getOrigen() {

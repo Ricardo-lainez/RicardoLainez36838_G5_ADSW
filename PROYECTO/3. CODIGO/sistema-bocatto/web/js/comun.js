@@ -32,11 +32,29 @@ const Bocatto = {
 
   /** Escucha un canal en tiempo real. Es el lado del navegador del patrón Observer. */
   escuchar(canal, alRecibir) {
-    const fuente = new EventSource("/api/eventos?canal=" + encodeURIComponent(canal));
-    fuente.onmessage = (e) => {
-      try { alRecibir(JSON.parse(e.data)); } catch (err) { console.error(err); }
+    // Envoltura que se reconecta sola si el celular suspende la conexión o la red se corta
+    const control = { fuente: null, cerrado: false, close() { this.cerrado = true; if (this.fuente) this.fuente.close(); } };
+    const abrir = () => {
+      if (control.cerrado) return;
+      const f = new EventSource("/api/eventos?canal=" + encodeURIComponent(canal));
+      f.onmessage = (e) => {
+        try { alRecibir(JSON.parse(e.data)); } catch (err) { console.error(err); }
+      };
+      f.onerror = () => {
+        if (f.readyState === EventSource.CLOSED) setTimeout(abrir, 2000);
+      };
+      control.fuente = f;
     };
-    return fuente;
+    abrir();
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && !control.cerrado && control.fuente && control.fuente.readyState === EventSource.CLOSED) abrir();
+    });
+    return control;
+  },
+
+  /** Revisa cada cierto tiempo si algo cambió. Respaldo del tiempo real por si la red bloquea los avisos. */
+  sincronizar(fn, ms) {
+    return setInterval(() => { if (!document.hidden) fn(); }, ms || 3000);
   },
 
   /** Íconos de línea (SVG en el mismo archivo, sin librerías externas). */
